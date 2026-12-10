@@ -3,56 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  
+
   <!-- iPad / iOS Home Screen Web App Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Word Board" />
-  <meta name="theme-color" content="#F7FAFC" />
+  <meta name="theme-color" content="#f4f8fc" />
 
   <title>Word Board — Talking AAC</title>
 
-  <!-- Clean Inter Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
-
   <style>
     :root {
-      --bg-app: #F7FAFC;
-      --bg-header: #FFFFFF;
-      --text-main: #1A202C;
-      --text-muted: #64748B;
-      --border-soft: #E2E8F0;
+      --bg-app: #f4f8fc;
+      --bg-header: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-soft: #e2e8f0;
       --radius-tile: 14px;
       --radius-bar: 16px;
       --shadow-header: 0 4px 16px rgba(15, 23, 42, 0.06);
-      --shadow-tile: 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-tile: 0 2px 6px rgba(15, 23, 42, 0.05);
 
-      /* Modified Fitzgerald Key Soft Pastel Palette */
-      --fk-pronoun-bg: #FEF9E7;
-      --fk-pronoun-bd: #F4D03F;
+      /* Modified Fitzgerald Key Pastel Palette */
+      --fk-pronoun-bg: #fdf6d3;
+      --fk-pronoun-bd: #e8d88a;
 
-      --fk-verb-bg: #E9F7EF;
-      --fk-verb-bd: #58D68D;
+      --fk-verb-bg: #dcf5e1;
+      --fk-verb-bd: #9ad6a8;
 
-      --fk-social-bg: #FDEDEC;
-      --fk-social-bd: #F1948A;
+      --fk-social-bg: #fde2e8;
+      --fk-social-bd: #efb2c0;
 
-      --fk-descriptor-bg: #EBF5FB;
-      --fk-descriptor-bd: #5DADE2;
+      --fk-descriptor-bg: #dbeeff;
+      --fk-descriptor-bd: #9cc8f0;
 
-      --fk-preposition-bg: #F6EFEA;
-      --fk-preposition-bd: #C4A484;
+      --fk-preposition-bg: #efe5d8;
+      --fk-preposition-bd: #cbb89f;
 
-      --fk-question-bg: #F5EEF8;
-      --fk-question-bd: #AF7AC5;
+      --fk-question-bg: #efe3fa;
+      --fk-question-bd: #c5a8e6;
 
-      --fk-noun-bg: #FEF5E7;
-      --fk-noun-bd: #F5B041;
+      --fk-noun-bg: #ffe9d6;
+      --fk-noun-bd: #f0be92;
 
-      /* Grid columns variable (dynamically updated by JS) */
-      --grid-cols: 7;
+      /* Active grid column count (updated safely by JS for all browsers) */
+      --cols: 7;
     }
 
     * {
@@ -63,17 +58,21 @@
     html, body {
       margin: 0;
       padding: 0;
-      height: 100%;
       background-color: var(--bg-app);
       color: var(--text-main);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       overscroll-behavior: none;
     }
 
-    body {
+    .app-shell {
+      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      padding-top: env(safe-area-inset-top);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
     }
 
     button, .tile {
@@ -90,6 +89,7 @@
       z-index: 30;
       padding: 10px 12px 8px;
       background: var(--bg-app);
+      flex-shrink: 0;
     }
 
     .top-bar {
@@ -104,18 +104,26 @@
       min-height: 76px;
     }
 
+    .left-controls,
+    .right-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
     .nav-btn {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 3px;
-      min-width: 60px;
+      min-width: 58px;
       height: 58px;
       padding: 6px 8px;
       border-radius: 12px;
       border: 1.5px solid transparent;
-      background: #F8FAFC;
+      background: #f8fafc;
       color: var(--text-main);
       font-size: 11px;
       font-weight: 700;
@@ -130,39 +138,39 @@
     }
 
     .nav-btn svg {
-      width: 24px;
-      height: 24px;
+      width: 23px;
+      height: 23px;
       flex-shrink: 0;
     }
 
     .nav-btn.home-btn {
-      background: #E6F8EE;
-      border-color: #B7EBD0;
+      background: #e6f8ee;
+      border-color: #b7ebd0;
       color: #166534;
     }
 
     .nav-btn.speak-btn {
-      background: #E0F2FE;
-      border-color: #BAE6FD;
-      color: #0369A1;
-      min-width: 66px;
+      background: #e0f2fe;
+      border-color: #bae6fd;
+      color: #0369a1;
+      min-width: 64px;
     }
 
     .nav-btn.speak-btn.speaking {
-      background: #BAE6FD;
-      border-color: #38BDF8;
+      background: #bae6fd;
+      border-color: #38bdf8;
     }
 
     .nav-btn.util-btn {
-      background: #F8FAFC;
-      border-color: #E2E8F0;
+      background: #f8fafc;
+      border-color: #e2e8f0;
       color: #334155;
     }
 
     .nav-btn.util-btn.active {
-      background: #E0F2FE;
-      border-color: #7DD3FC;
-      color: #0369A1;
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+      color: #0369a1;
     }
 
     /* Caregiver Hold Progress Ring */
@@ -176,14 +184,14 @@
     }
 
     .hold-ring svg {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       transform: rotate(-90deg);
     }
 
     .hold-ring circle {
       fill: none;
-      stroke: #0284C7;
+      stroke: #0284c7;
       stroke-width: 3.5;
       stroke-dasharray: 150;
       stroke-dashoffset: 150;
@@ -193,13 +201,13 @@
 
     /* Center Sentence Strip */
     .sentence-strip {
-      flex: 1;
+      flex: 1 1 auto;
       min-width: 0;
       display: flex;
       align-items: center;
       gap: 6px;
-      background: #F8FAFC;
-      border: 1.5px solid #E2E8F0;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
       border-radius: 12px;
       padding: 6px 8px;
       min-height: 58px;
@@ -207,7 +215,7 @@
     }
 
     .sentence-chips {
-      flex: 1;
+      flex: 1 1 auto;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -222,7 +230,7 @@
     }
 
     .sentence-placeholder {
-      color: #94A3B8;
+      color: #94a3b8;
       font-size: 14px;
       font-weight: 500;
       padding-left: 6px;
@@ -236,15 +244,14 @@
       gap: 6px;
       padding: 4px 10px 4px 6px;
       border-radius: 10px;
-      border: 1.5px solid #CBD5E1;
-      background: #FFFFFF;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
       font-size: 14px;
       font-weight: 700;
       color: var(--text-main);
       white-space: nowrap;
       cursor: pointer;
       flex-shrink: 0;
-      transition: transform 0.1s ease;
     }
 
     .chip:active {
@@ -269,10 +276,10 @@
     }
 
     .type-input {
-      flex: 1;
+      flex: 1 1 auto;
       border: none;
       background: transparent;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 600;
       color: var(--text-main);
       outline: none;
@@ -296,8 +303,8 @@
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      border: 1px solid #E2E8F0;
-      background: #FFFFFF;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
       color: #475569;
       font-size: 16px;
       font-weight: 700;
@@ -308,15 +315,8 @@
     }
 
     .strip-icon-btn:active {
-      background: #F1F5F9;
+      background: #f1f5f9;
       transform: scale(0.94);
-    }
-
-    .right-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
     }
 
     /* ================= SUB-BANNERS (Folder / Search / Edit Mode) ================= */
@@ -328,9 +328,10 @@
       margin: 0 12px 8px;
       padding: 10px 14px;
       border-radius: 12px;
-      background: #FFFFFF;
-      border: 1.5px solid #E2E8F0;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      flex-shrink: 0;
     }
 
     .sub-bar.visible {
@@ -338,9 +339,10 @@
     }
 
     .sub-bar.edit-banner {
-      background: #FFFBEB;
-      border-color: #FCD34D;
-      color: #92400E;
+      background: #fffbeb;
+      border-color: #fcd34d;
+      color: #92400e;
+      flex-wrap: wrap;
     }
 
     .sub-bar-title {
@@ -352,18 +354,18 @@
     }
 
     .search-input-wrap {
-      flex: 1;
+      flex: 1 1 auto;
       display: flex;
       align-items: center;
       gap: 8px;
-      background: #F8FAFC;
-      border: 1.5px solid #CBD5E1;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
       border-radius: 10px;
       padding: 6px 12px;
     }
 
     .search-input-wrap input {
-      flex: 1;
+      flex: 1 1 auto;
       border: none;
       background: transparent;
       font-size: 16px;
@@ -375,8 +377,8 @@
     .pill-btn {
       padding: 8px 14px;
       border-radius: 10px;
-      border: 1.5px solid #CBD5E1;
-      background: #FFFFFF;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
       color: var(--text-main);
       font-size: 13px;
       font-weight: 700;
@@ -384,54 +386,31 @@
     }
 
     .pill-btn.primary {
-      background: #0284C7;
-      border-color: #0284C7;
-      color: #FFFFFF;
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
     }
 
     .pill-btn.danger {
-      background: #FEE2E2;
-      border-color: #FCA5A5;
-      color: #991B1B;
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #991b1b;
     }
 
-    /* ================= MAIN WORD GRID ================= */
+    /* ================= MAIN WORD GRID (ZERO-COLLAPSE) ================= */
     .board-container {
-      flex: 1;
-      padding: 4px 12px 24px;
+      flex: 1 1 auto;
+      min-height: 300px;
+      padding: 4px 12px 28px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
 
     .word-grid {
       display: grid;
-      grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+      grid-template-columns: repeat(var(--cols, 7), minmax(0, 1fr));
       gap: 10px;
-    }
-
-    /* Responsive fallback on narrow phones while respecting Caregiver choice on tablets/desktops */
-    @media (max-width: 640px) {
-      .top-bar {
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      .sentence-strip {
-        order: 3;
-        flex-basis: 100%;
-      }
-      .nav-btn {
-        min-width: 50px;
-        height: 50px;
-        font-size: 10px;
-      }
-      .nav-btn svg {
-        width: 20px;
-        height: 20px;
-      }
-      .word-grid {
-        grid-template-columns: repeat(min(var(--grid-cols), 3), minmax(0, 1fr));
-        gap: 8px;
-      }
+      width: 100%;
     }
 
     .tile {
@@ -440,15 +419,16 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      aspect-ratio: 1.12 / 1;
+      min-height: 92px;
       padding: 10px 6px 8px;
       border-radius: var(--radius-tile);
-      border: 2px solid var(--tile-bd, #CBD5E1);
-      background-color: var(--tile-bg, #FFFFFF);
+      border: 2px solid var(--tile-bd, #cbd5e1);
+      background-color: var(--tile-bg, #ffffff);
       box-shadow: var(--shadow-tile);
       cursor: pointer;
       transition: transform 0.08s ease, box-shadow 0.12s ease;
       overflow: hidden;
+      width: 100%;
     }
 
     .tile:active {
@@ -465,7 +445,7 @@
     .fk-question { --tile-bg: var(--fk-question-bg); --tile-bd: var(--fk-question-bd); }
     .fk-noun { --tile-bg: var(--fk-noun-bg); --tile-bd: var(--fk-noun-bd); }
 
-    /* Folder Distinct Styling: 6px top accent bar + bottom-right circular chevron badge */
+    /* Folder Distinct Styling: thick top accent bar + bottom-right circular > badge */
     .tile.is-folder {
       border-top-width: 7px;
       padding-top: 8px;
@@ -479,63 +459,59 @@
       height: 22px;
       border-radius: 50%;
       background-color: var(--tile-bd);
-      color: #FFFFFF;
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
     }
 
     .tile-media {
-      flex: 1;
+      flex: 1 1 auto;
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 0;
+      min-height: 44px;
       padding: 2px;
     }
 
     .tile-emoji {
-      font-size: clamp(28px, 4.4vw, 48px);
-      line-height: 1;
+      font-size: 34px;
+      line-height: 1.1;
     }
 
     .tile-photo {
-      width: 78%;
-      height: 100%;
-      max-height: 82px;
+      width: 68px;
+      height: 68px;
+      max-width: 85%;
       object-fit: cover;
       border-radius: 10px;
-      border: 1.5px solid rgba(0,0,0,0.08);
-      background: #FFFFFF;
+      border: 1.5px solid rgba(0, 0, 0, 0.08);
+      background: #ffffff;
     }
 
     .tile-label {
       width: 100%;
       text-align: center;
-      font-size: clamp(12px, 1.45vw, 15px);
+      font-size: 14px;
       font-weight: 700;
-      color: #0F172A;
-      line-height: 1.15;
-      margin-top: 4px;
+      color: #0f172a;
+      line-height: 1.2;
+      margin-top: 6px;
       padding: 0 4px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
+      word-break: break-word;
     }
 
     .tile.is-folder .tile-label {
       padding-right: 22px;
     }
 
-    /* Edit mode overlay indicator on tiles */
+    /* Edit mode indicator */
     .edit-mode-active .tile {
-      outline: 2px dashed #F59E0B;
+      outline: 2px dashed #f59e0b;
       outline-offset: -4px;
     }
 
@@ -544,8 +520,8 @@
       position: absolute;
       top: 6px;
       right: 6px;
-      background: #F59E0B;
-      color: #FFFFFF;
+      background: #f59e0b;
+      color: #ffffff;
       font-size: 10px;
       font-weight: 800;
       padding: 2px 6px;
@@ -563,6 +539,133 @@
       color: var(--text-muted);
       font-size: 16px;
       font-weight: 600;
+    }
+
+    /* ================= DEDICATED MOBILE & TABLET LAYOUT ================= */
+    @media (max-width: 768px) {
+      .top-bar-wrap {
+        padding: 8px 10px 6px;
+      }
+
+      .top-bar {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px;
+      }
+
+      /* Row 1: Home + Speak on left, 4 Utility buttons on right */
+      .left-controls {
+        order: 1;
+        gap: 6px;
+      }
+
+      .right-controls {
+        order: 2;
+        gap: 5px;
+      }
+
+      /* Row 2: Full-width Sentence Strip */
+      .sentence-strip {
+        order: 3;
+        flex: 1 0 100%;
+        width: 100%;
+        min-height: 52px;
+      }
+
+      .nav-btn {
+        min-width: 50px;
+        height: 50px;
+        padding: 4px 6px;
+        font-size: 10px;
+      }
+
+      .nav-btn.speak-btn {
+        min-width: 54px;
+      }
+
+      .nav-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .board-container {
+        padding: 4px 10px 24px;
+      }
+
+      .word-grid {
+        gap: 8px;
+      }
+
+      .tile {
+        min-height: 86px;
+        padding: 8px 5px 7px;
+      }
+
+      .tile-emoji {
+        font-size: 30px;
+      }
+
+      .tile-photo {
+        width: 58px;
+        height: 58px;
+      }
+
+      .tile-label {
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .top-bar {
+        gap: 6px;
+        padding: 7px;
+      }
+
+      .left-controls,
+      .right-controls {
+        gap: 4px;
+      }
+
+      .nav-btn {
+        min-width: 44px;
+        height: 46px;
+        padding: 3px 4px;
+        font-size: 9.5px;
+        border-radius: 10px;
+      }
+
+      .nav-btn.speak-btn {
+        min-width: 48px;
+      }
+
+      .nav-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .hold-ring svg {
+        width: 42px;
+        height: 42px;
+      }
+
+      .tile {
+        min-height: 82px;
+        padding: 8px 4px 6px;
+      }
+
+      .tile-emoji {
+        font-size: 28px;
+      }
+
+      .tile-photo {
+        width: 52px;
+        height: 52px;
+      }
+
+      .tile-label {
+        font-size: 12.5px;
+      }
     }
 
     /* ================= MODALS ================= */
@@ -583,7 +686,7 @@
     }
 
     .modal-card {
-      background: #FFFFFF;
+      background: #ffffff;
       border-radius: 20px;
       width: 100%;
       max-width: 540px;
@@ -599,7 +702,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 16px 20px;
-      border-bottom: 1px solid #E2E8F0;
+      border-bottom: 1px solid #e2e8f0;
     }
 
     .modal-header h2 {
@@ -613,8 +716,8 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      border: 1px solid #E2E8F0;
-      background: #F8FAFC;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
       font-size: 18px;
       font-weight: 700;
       cursor: pointer;
@@ -631,11 +734,11 @@
 
     .modal-footer {
       padding: 14px 20px;
-      border-top: 1px solid #E2E8F0;
+      border-top: 1px solid #e2e8f0;
       display: flex;
       justify-content: flex-end;
       gap: 10px;
-      background: #F8FAFC;
+      background: #f8fafc;
     }
 
     .form-group {
@@ -653,17 +756,17 @@
     .form-input, .form-select {
       padding: 10px 12px;
       border-radius: 10px;
-      border: 1.5px solid #CBD5E1;
+      border: 1.5px solid #cbd5e1;
       font-size: 15px;
       font-family: inherit;
       font-weight: 600;
       color: var(--text-main);
-      background: #FFFFFF;
+      background: #ffffff;
       outline: none;
     }
 
     .form-input:focus, .form-select:focus {
-      border-color: #0284C7;
+      border-color: #0284c7;
     }
 
     .segmented-grid {
@@ -675,17 +778,17 @@
     .seg-btn {
       padding: 10px 6px;
       border-radius: 10px;
-      border: 1.5px solid #CBD5E1;
-      background: #F8FAFC;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
     }
 
     .seg-btn.active {
-      background: #0284C7;
-      border-color: #0284C7;
-      color: #FFFFFF;
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
     }
 
     .color-picker-row {
@@ -702,11 +805,11 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      color: #0F172A;
+      color: #0f172a;
     }
 
     .color-swatch.selected {
-      outline: 3px solid #0284C7;
+      outline: 3px solid #0284c7;
       outline-offset: 1px;
     }
 
@@ -716,16 +819,16 @@
       gap: 14px;
       padding: 12px;
       border-radius: 12px;
-      background: #F8FAFC;
-      border: 1.5px dashed #CBD5E1;
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
     }
 
     .photo-preview-thumb {
       width: 68px;
       height: 68px;
       border-radius: 12px;
-      background: #FFFFFF;
-      border: 1.5px solid #E2E8F0;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -743,8 +846,8 @@
     .caregiver-section {
       padding: 14px;
       border-radius: 14px;
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -752,11 +855,27 @@
 
     .caregiver-section h3 {
       margin: 0;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
-      color: #0F172A;
+      color: #0f172a;
       text-transform: uppercase;
       letter-spacing: 0.03em;
+    }
+
+    .storage-notice {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .storage-notice.visible {
+      display: block;
     }
 
     .toggle-row {
@@ -771,7 +890,7 @@
     .switch {
       width: 48px;
       height: 28px;
-      background: #CBD5E1;
+      background: #cbd5e1;
       border-radius: 999px;
       position: relative;
       cursor: pointer;
@@ -781,7 +900,7 @@
     }
 
     .switch.on {
-      background: #10B981;
+      background: #10b981;
     }
 
     .switch::after {
@@ -791,10 +910,10 @@
       left: 3px;
       width: 22px;
       height: 22px;
-      background: #FFFFFF;
+      background: #ffffff;
       border-radius: 50%;
       transition: transform 0.2s;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     }
 
     .switch.on::after {
@@ -808,9 +927,9 @@
       letter-spacing: 12px;
       font-weight: 800;
       padding: 12px;
-      background: #F8FAFC;
+      background: #f8fafc;
       border-radius: 12px;
-      border: 1.5px solid #E2E8F0;
+      border: 1.5px solid #e2e8f0;
       min-height: 58px;
     }
 
@@ -825,13 +944,13 @@
       font-size: 20px;
       font-weight: 700;
       border-radius: 12px;
-      border: 1.5px solid #E2E8F0;
-      background: #FFFFFF;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
       cursor: pointer;
     }
 
     .pin-key:active {
-      background: #E0F2FE;
+      background: #e0f2fe;
     }
 
     /* Toast Notification */
@@ -840,8 +959,8 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
-      background: #0F172A;
-      color: #FFFFFF;
+      background: #0f172a;
+      color: #ffffff;
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 14px;
@@ -859,115 +978,115 @@
   </style>
 </head>
 <body>
-
-  <!-- ================= TOP SENTENCE & NAVIGATION BAR ================= -->
-  <header class="top-bar-wrap">
-    <div class="top-bar">
-      <!-- Left: Home & Speak -->
-      <button class="nav-btn home-btn" id="btnHome" aria-label="Home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 10.5L12 3l9 7.5"></path>
-          <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
-        </svg>
-        <span>Home</span>
-      </button>
-
-      <button class="nav-btn speak-btn" id="btnSpeak" aria-label="Speak sentence">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <circle cx="12" cy="12" r="10" opacity="0.2"></circle>
-          <polygon points="10,8 17,12 10,16"></polygon>
-        </svg>
-        <span>Speak</span>
-      </button>
-
-      <!-- Center: Sentence Strip -->
-      <div class="sentence-strip" id="sentenceStrip">
-        <div class="sentence-chips" id="sentenceChips">
-          <span class="sentence-placeholder">Tap words to build a sentence...</span>
-        </div>
-        <input type="text" id="typeInput" class="type-input" placeholder="Type something to say..." autocomplete="off" />
-        <div class="strip-actions">
-          <button class="strip-icon-btn" id="btnBackspace" title="Backspace" aria-label="Remove last word">⌫</button>
-          <button class="strip-icon-btn" id="btnClear" title="Clear" aria-label="Clear sentence">✕</button>
-        </div>
-      </div>
-
-      <!-- Right: History, Find, Type, Caregiver -->
-      <div class="right-controls">
-        <button class="nav-btn util-btn" id="btnHistory" aria-label="History">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
-            <path d="M3 3v5h5"></path>
-            <path d="M12 7v5l3 2"></path>
-          </svg>
-          <span>History</span>
-        </button>
-
-        <button class="nav-btn util-btn" id="btnFind" aria-label="Find word">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
-          </svg>
-          <span>Find</span>
-        </button>
-
-        <button class="nav-btn util-btn" id="btnType" aria-label="Type">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="5" width="20" height="14" rx="3"></rect>
-            <line x1="6" y1="9" x2="6.01" y2="9"></line>
-            <line x1="10" y1="9" x2="10.01" y2="9"></line>
-            <line x1="14" y1="9" x2="14.01" y2="9"></line>
-            <line x1="18" y1="9" x2="18.01" y2="9"></line>
-            <line x1="7" y1="15" x2="17" y2="15"></line>
-          </svg>
-          <span>Type</span>
-        </button>
-
-        <button class="nav-btn util-btn" id="btnCaregiver" aria-label="Caregiver Mode (Hold 2 seconds or tap for PIN)">
-          <div class="hold-ring" aria-hidden="true">
-            <svg viewBox="0 0 54 54">
-              <circle id="holdCircle" cx="27" cy="27" r="24"></circle>
+  <div class="app-shell">
+    <!-- ================= TOP SENTENCE & NAVIGATION BAR ================= -->
+    <header class="top-bar-wrap">
+      <div class="top-bar">
+        <!-- Left: Home & Speak -->
+        <div class="left-controls">
+          <button class="nav-btn home-btn" id="btnHome" aria-label="Home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5"></path>
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
             </svg>
+            <span>Home</span>
+          </button>
+
+          <button class="nav-btn speak-btn" id="btnSpeak" aria-label="Speak sentence">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="10" opacity="0.2"></circle>
+              <polygon points="10,8 17,12 10,16"></polygon>
+            </svg>
+            <span>Speak</span>
+          </button>
+        </div>
+
+        <!-- Center: Sentence Strip -->
+        <div class="sentence-strip" id="sentenceStrip">
+          <div class="sentence-chips" id="sentenceChips">
+            <span class="sentence-placeholder">Tap words to build a sentence...</span>
           </div>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
-          <span>Caregiver</span>
-        </button>
+          <input type="text" id="typeInput" class="type-input" placeholder="Type something to say..." autocomplete="off" />
+          <div class="strip-actions">
+            <button class="strip-icon-btn" id="btnBackspace" title="Backspace" aria-label="Remove last word">⌫</button>
+            <button class="strip-icon-btn" id="btnClear" title="Clear" aria-label="Clear sentence">✕</button>
+          </div>
+        </div>
+
+        <!-- Right: History, Find, Type, Caregiver -->
+        <div class="right-controls">
+          <button class="nav-btn util-btn" id="btnHistory" aria-label="History">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+            <span>History</span>
+          </button>
+
+          <button class="nav-btn util-btn" id="btnFind" aria-label="Find word">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Find</span>
+          </button>
+
+          <button class="nav-btn util-btn" id="btnType" aria-label="Type">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+              <line x1="6" y1="9" x2="6.01" y2="9"></line>
+              <line x1="10" y1="9" x2="10.01" y2="9"></line>
+              <line x1="14" y1="9" x2="14.01" y2="9"></line>
+              <line x1="18" y1="9" x2="18.01" y2="9"></line>
+              <line x1="7" y1="15" x2="17" y2="15"></line>
+            </svg>
+            <span>Type</span>
+          </button>
+
+          <button class="nav-btn util-btn" id="btnCaregiver" aria-label="Caregiver Mode (Hold 2 seconds or tap for PIN)">
+            <div class="hold-ring" aria-hidden="true">
+              <svg viewBox="0 0 54 54">
+                <circle id="holdCircle" cx="27" cy="27" r="24"></circle>
+              </svg>
+            </div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Caregiver</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= CONTEXTUAL SUB-BANNERS ================= -->
+    <div class="sub-bar" id="viewBanner">
+      <div class="sub-bar-title" id="viewBannerTitle"></div>
+      <button class="pill-btn" id="btnBannerBack">← Back to Home</button>
+    </div>
+
+    <div class="sub-bar" id="searchBanner">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input type="search" id="searchInput" placeholder="Search any word..." autocomplete="off" />
+      </div>
+      <button class="pill-btn" id="btnCloseSearch">Done</button>
+    </div>
+
+    <div class="sub-bar edit-banner" id="editBanner">
+      <div class="sub-bar-title">✏️ Edit Mode: Tap any word or folder to swap its photo, edit, or delete</div>
+      <div style="display:flex; gap:8px;">
+        <button class="pill-btn" id="btnOpenCaregiverFromEdit">Settings</button>
+        <button class="pill-btn primary" id="btnDoneEdit">Done Editing</button>
       </div>
     </div>
-  </header>
 
-  <!-- ================= CONTEXTUAL SUB-BANNERS ================= -->
-  <!-- Folder / History Header -->
-  <div class="sub-bar" id="viewBanner">
-    <div class="sub-bar-title" id="viewBannerTitle"></div>
-    <button class="pill-btn" id="btnBannerBack">← Back to Home</button>
+    <!-- ================= MAIN WORD GRID ================= -->
+    <main class="board-container" id="boardContainer">
+      <div class="word-grid" id="wordGrid"></div>
+    </main>
   </div>
-
-  <!-- Real-Time Search Bar -->
-  <div class="sub-bar" id="searchBanner">
-    <div class="search-input-wrap">
-      <span>🔍</span>
-      <input type="search" id="searchInput" placeholder="Search any word..." autocomplete="off" />
-    </div>
-    <button class="pill-btn" id="btnCloseSearch">Done</button>
-  </div>
-
-  <!-- Edit Mode Banner -->
-  <div class="sub-bar edit-banner" id="editBanner">
-    <div class="sub-bar-title">✏️ Edit Mode: Tap any word or folder to swap its photo, edit, or delete</div>
-    <div style="display:flex; gap:8px;">
-      <button class="pill-btn" id="btnOpenCaregiverFromEdit">Settings</button>
-      <button class="pill-btn primary" id="btnDoneEdit">Done Editing</button>
-    </div>
-  </div>
-
-  <!-- ================= MAIN WORD GRID ================= -->
-  <main class="board-container" id="boardContainer">
-    <div class="word-grid" id="wordGrid"></div>
-  </main>
 
   <!-- ================= PIN GATE MODAL ================= -->
   <div class="modal-backdrop" id="pinModal">
@@ -977,7 +1096,7 @@
         <button class="modal-close" data-close="pinModal">✕</button>
       </div>
       <div class="modal-body">
-        <div style="font-size:13px; color:#64748B; text-align:center;">
+        <div style="font-size:13px; color:#64748b; text-align:center;">
           Enter PIN (default: <strong>1234</strong>) or hold the Caregiver button for 2 seconds.
         </div>
         <div class="pin-display" id="pinDisplay"></div>
@@ -1007,11 +1126,15 @@
         <button class="modal-close" data-close="caregiverModal">✕</button>
       </div>
       <div class="modal-body">
-        <!-- Quick Edit / Photo Swap -->
+        <div class="storage-notice" id="storageNotice">
+          Note: This browser is currently blocking local storage (such as Private Mode or strict Shields). The board works normally, but custom photos and edits won't be saved after closing the tab.
+        </div>
+
+        <!-- Edit Tiles & Swap Photos -->
         <div class="caregiver-section">
-          <h3>Edit Tiles & Swap Photos</h3>
+          <h3>Edit Tiles &amp; Swap Photos</h3>
           <p style="margin:0; font-size:13px; color:#475569;">
-            Turn on Edit Mode to tap any tile (like Mommy, Daddy, Brother, Sister) and swap in a private photo from your iPad Photo Library. All photos stay 100% on this device.
+            Enter Edit Mode to tap any tile (like Mommy, Daddy, Brother, or Sister) and swap in a private photo from your device. Photos stay 100% on-device.
           </p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="pill-btn primary" id="btnToggleEditMode">✏️ Enter Edit Mode</button>
@@ -1022,7 +1145,7 @@
 
         <!-- Grid Size -->
         <div class="caregiver-section">
-          <h3>Grid Size (Columns per Row)</h3>
+          <h3>Grid Size (Desktop / iPad Columns)</h3>
           <div class="segmented-grid" id="gridSizeSelector">
             <button class="seg-btn" data-cols="3">3</button>
             <button class="seg-btn" data-cols="4">4</button>
@@ -1030,22 +1153,25 @@
             <button class="seg-btn" data-cols="6">6</button>
             <button class="seg-btn" data-cols="7">7</button>
           </div>
+          <p style="margin:0; font-size:12px; color:#64748b;">
+            Phones automatically cap to 3–4 columns so buttons stay large and easy to tap.
+          </p>
         </div>
 
-        <!-- Speech Settings -->
+        <!-- Voice & Speech -->
         <div class="caregiver-section">
-          <h3>Voice & Speech</h3>
+          <h3>Voice &amp; Speech</h3>
           <div style="display:flex; flex-direction:column; gap:6px;">
             <div class="toggle-row">
               <span>Speak words when tapped</span>
               <button class="switch" id="switchSpeakOnTap" role="switch" aria-checked="true"></button>
             </div>
-            <p style="margin:0; font-size:12px; color:#64748B; line-height:1.4;">
+            <p style="margin:0; font-size:12px; color:#64748b; line-height:1.4;">
               When OFF, tapping tiles quietly builds a sentence and only speaks when you press the blue Speak button.
             </p>
           </div>
           <div class="form-group">
-            <label for="voiceSelect">iPad / Device Voice</label>
+            <label for="voiceSelect">Device Voice</label>
             <select id="voiceSelect" class="form-select"></select>
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
               <button type="button" class="pill-btn primary" id="btnTestVoice">🔊 Test Voice</button>
@@ -1062,7 +1188,7 @@
         <div class="caregiver-section">
           <h3>Reset Board</h3>
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-            <span style="font-size:13px; color:#64748B;">Restore the original starter vocabulary and clear custom photos.</span>
+            <span style="font-size:13px; color:#64748b;">Restore starter vocabulary and clear custom photos.</span>
             <button class="pill-btn danger" id="btnAskReset">Reset</button>
           </div>
         </div>
@@ -1082,7 +1208,7 @@
       </div>
       <div class="modal-body">
         <input type="hidden" id="editTileId" />
-        <input type="hidden" id="editTileMode" /> <!-- 'edit', 'addWord', 'addFolder' -->
+        <input type="hidden" id="editTileMode" />
 
         <div class="form-group">
           <label for="editLabel">Label (Word or Folder Name)</label>
@@ -1097,13 +1223,13 @@
         <div class="form-group">
           <label>Fitzgerald Key Color / Type</label>
           <div class="color-picker-row" id="colorPickerRow">
-            <button type="button" class="color-swatch" data-fk="pronoun" style="--swatch-bg:#FEF9E7; --swatch-bd:#F4D03F;">Pronoun</button>
-            <button type="button" class="color-swatch" data-fk="verb" style="--swatch-bg:#E9F7EF; --swatch-bd:#58D68D;">Verb</button>
-            <button type="button" class="color-swatch" data-fk="noun" style="--swatch-bg:#FEF5E7; --swatch-bd:#F5B041;">Noun / Folder</button>
-            <button type="button" class="color-swatch" data-fk="descriptor" style="--swatch-bg:#EBF5FB; --swatch-bd:#5DADE2;">Descriptor</button>
-            <button type="button" class="color-swatch" data-fk="social" style="--swatch-bg:#FDEDEC; --swatch-bd:#F1948A;">Social</button>
-            <button type="button" class="color-swatch" data-fk="preposition" style="--swatch-bg:#F6EFEA; --swatch-bd:#C4A484;">Place / Prep</button>
-            <button type="button" class="color-swatch" data-fk="question" style="--swatch-bg:#F5EEF8; --swatch-bd:#AF7AC5;">Question</button>
+            <button type="button" class="color-swatch" data-fk="pronoun" style="--swatch-bg:#fdf6d3; --swatch-bd:#e8d88a;">Pronoun</button>
+            <button type="button" class="color-swatch" data-fk="verb" style="--swatch-bg:#dcf5e1; --swatch-bd:#9ad6a8;">Verb</button>
+            <button type="button" class="color-swatch" data-fk="noun" style="--swatch-bg:#ffe9d6; --swatch-bd:#f0be92;">Noun / Folder</button>
+            <button type="button" class="color-swatch" data-fk="descriptor" style="--swatch-bg:#dbeeff; --swatch-bd:#9cc8f0;">Descriptor</button>
+            <button type="button" class="color-swatch" data-fk="social" style="--swatch-bg:#fde2e8; --swatch-bd:#efb2c0;">Social</button>
+            <button type="button" class="color-swatch" data-fk="preposition" style="--swatch-bg:#efe5d8; --swatch-bd:#cbb89f;">Place / Prep</button>
+            <button type="button" class="color-swatch" data-fk="question" style="--swatch-bg:#efe3fa; --swatch-bd:#c5a8e6;">Question</button>
           </div>
         </div>
 
@@ -1117,7 +1243,7 @@
                   📷 Choose Photo
                   <input type="file" id="editPhotoInput" accept="image/*" style="display:none;" />
                 </label>
-                <button type="button" class="pill-btn" id="btnRemovePhoto">Use Default Icon</button>
+                <button type="button" class="pill-btn" id="btnRemovePhoto">Clear Photo</button>
               </div>
               <input type="text" id="editEmoji" class="form-input" placeholder="Default Emoji (e.g. 👩, 🍎)" style="padding:7px 10px; font-size:14px;" />
             </div>
@@ -1143,7 +1269,7 @@
       </div>
       <div class="modal-body">
         <p style="margin:0; font-size:14px; color:#334155;">
-          This will restore the original starter words and folders and remove all custom photos saved on this iPad.
+          This will restore the original starter words and folders and remove all custom photos saved on this device.
         </p>
       </div>
       <div class="modal-footer">
@@ -1156,1000 +1282,1216 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    /* ==========================================================================
-       1. STARTER VOCABULARY & FOLDERS (Modified Fitzgerald Key)
-       ========================================================================== */
-    function getDefaultState() {
-      return {
-        settings: {
-          gridCols: 7,
-          speakOnTap: true,
-          voiceURI: '',
-          voiceName: '',
-          rate: 0.95,
-          pin: '1234'
-        },
-        history: [], // Array of word tile IDs (never folders)
-        tiles: [
-          // Row 1: Pronouns (yellow)
-          { id: 'w_i', label: 'I', emoji: '☝️', fk: 'pronoun', parentId: null, isFolder: false },
-          { id: 'w_you', label: 'you', emoji: '👉', fk: 'pronoun', parentId: null, isFolder: false },
-          { id: 'w_it', label: 'it', emoji: '🔘', fk: 'pronoun', parentId: null, isFolder: false },
-          { id: 'w_me', label: 'me', emoji: '🙋', fk: 'pronoun', parentId: null, isFolder: false },
-          { id: 'w_my', label: 'my', emoji: '🤲', fk: 'pronoun', parentId: null, isFolder: false },
-          { id: 'w_mine', label: 'mine', emoji: '🤗', fk: 'pronoun', parentId: null, isFolder: false },
-          { id: 'w_your', label: 'your', emoji: '🎁', fk: 'pronoun', parentId: null, isFolder: false },
+    (function () {
+      'use strict';
 
-          // Row 2: Verbs (green)
-          { id: 'w_want', label: 'want', emoji: '🙌', fk: 'verb', parentId: null, isFolder: false },
-          { id: 'w_go', label: 'go', emoji: '🚶', fk: 'verb', parentId: null, isFolder: false },
-          { id: 'w_like', label: 'like', emoji: '😊', fk: 'verb', parentId: null, isFolder: false },
-          { id: 'w_help', label: 'help', emoji: '🤝', fk: 'verb', parentId: null, isFolder: false },
-          { id: 'w_stop', label: 'stop', emoji: '🛑', fk: 'verb', parentId: null, isFolder: false },
-          { id: 'w_need', label: 'need', emoji: '🙏', fk: 'verb', parentId: null, isFolder: false },
-          { id: 'w_can', label: 'can', emoji: '💪', fk: 'verb', parentId: null, isFolder: false },
-
-          // Row 3: Responses & Descriptors (pink / blue)
-          { id: 'w_yes', label: 'yes', emoji: '✅', fk: 'social', parentId: null, isFolder: false },
-          { id: 'w_no', label: 'no', emoji: '❌', fk: 'social', parentId: null, isFolder: false },
-          { id: 'w_more', label: 'more', emoji: '➕', fk: 'descriptor', parentId: null, isFolder: false },
-          { id: 'w_not', label: 'not', emoji: '🚫', fk: 'descriptor', parentId: null, isFolder: false },
-          { id: 'w_alldone', label: 'all done', emoji: '🏁', fk: 'descriptor', parentId: null, isFolder: false },
-          { id: 'w_different', label: 'different', emoji: '🔀', fk: 'descriptor', parentId: null, isFolder: false },
-          { id: 'w_again', label: 'again', emoji: '🔄', fk: 'descriptor', parentId: null, isFolder: false },
-
-          // Row 4: Pointers & Prepositions (yellow / tan)
-          { id: 'w_this', label: 'this', emoji: '👇', fk: 'pronoun', parentId: null, isFolder: false },
-          { id: 'w_that', label: 'that', emoji: '👆', fk: 'pronoun', parentId: null, isFolder: false },
-          { id: 'w_here', label: 'here', emoji: '📍', fk: 'preposition', parentId: null, isFolder: false },
-          { id: 'w_there', label: 'there', emoji: '🗺️', fk: 'preposition', parentId: null, isFolder: false },
-          { id: 'w_in', label: 'in', emoji: '📥', fk: 'preposition', parentId: null, isFolder: false },
-          { id: 'w_on', label: 'on', emoji: '📦', fk: 'preposition', parentId: null, isFolder: false },
-          { id: 'w_up', label: 'up', emoji: '⬆️', fk: 'preposition', parentId: null, isFolder: false },
-
-          // Row 5: Extra Core & Questions (blue / pink / purple)
-          { id: 'w_dont', label: "don't", emoji: '🙅', fk: 'descriptor', parentId: null, isFolder: false },
-          { id: 'w_same', label: 'same', emoji: '🟰', fk: 'descriptor', parentId: null, isFolder: false },
-          { id: 'w_hi', label: 'hi', emoji: '👋', fk: 'social', parentId: null, isFolder: false },
-          { id: 'w_bye', label: 'bye', emoji: '🖐️', fk: 'social', parentId: null, isFolder: false },
-          { id: 'w_what', label: 'what', emoji: '❓', fk: 'question', parentId: null, isFolder: false },
-          { id: 'w_where', label: 'where', emoji: '🧭', fk: 'question', parentId: null, isFolder: false },
-          { id: 'w_who', label: 'who', emoji: '👤', fk: 'question', parentId: null, isFolder: false },
-
-          // Row 6: Category Folders
-          { id: 'f_people', label: 'People', emoji: '👨‍👩‍👧‍👦', fk: 'noun', parentId: null, isFolder: true },
-          { id: 'f_actions', label: 'Actions', emoji: '🏃', fk: 'verb', parentId: null, isFolder: true },
-          { id: 'f_feelings', label: 'Feelings', emoji: '💛', fk: 'descriptor', parentId: null, isFolder: true },
-          { id: 'f_food', label: 'Food', emoji: '🍽️', fk: 'noun', parentId: null, isFolder: true },
-          { id: 'f_places', label: 'Places', emoji: '🏡', fk: 'noun', parentId: null, isFolder: true },
-          { id: 'f_social', label: 'Social', emoji: '💬', fk: 'social', parentId: null, isFolder: true },
-          { id: 'f_questions', label: 'Questions', emoji: '❔', fk: 'question', parentId: null, isFolder: true },
-          { id: 'f_time', label: 'Time', emoji: '⏰', fk: 'descriptor', parentId: null, isFolder: true },
-
-          // ---- Folder: People ----
-          { id: 'p_mommy', label: 'Mommy', emoji: '👩', fk: 'noun', parentId: 'f_people', isFolder: false },
-          { id: 'p_daddy', label: 'Daddy', emoji: '👨', fk: 'noun', parentId: 'f_people', isFolder: false },
-          { id: 'p_brother', label: 'Brother', emoji: '👦', fk: 'noun', parentId: 'f_people', isFolder: false },
-          { id: 'p_sister', label: 'Sister', emoji: '👧', fk: 'noun', parentId: 'f_people', isFolder: false },
-          { id: 'p_grandma', label: 'Grandma', emoji: '👵', fk: 'noun', parentId: 'f_people', isFolder: false },
-          { id: 'p_grandpa', label: 'Grandpa', emoji: '👴', fk: 'noun', parentId: 'f_people', isFolder: false },
-          { id: 'p_teacher', label: 'Teacher', emoji: '👩‍🏫', fk: 'noun', parentId: 'f_people', isFolder: false },
-          { id: 'p_friend', label: 'Friend', emoji: '🧑‍🤝‍🧑', fk: 'noun', parentId: 'f_people', isFolder: false },
-
-          // ---- Folder: Actions ----
-          { id: 'a_eat', label: 'eat', emoji: '🍴', fk: 'verb', parentId: 'f_actions', isFolder: false },
-          { id: 'a_drink', label: 'drink', emoji: '🥤', fk: 'verb', parentId: 'f_actions', isFolder: false },
-          { id: 'a_play', label: 'play', emoji: '🧸', fk: 'verb', parentId: 'f_actions', isFolder: false },
-          { id: 'a_sleep', label: 'sleep', emoji: '😴', fk: 'verb', parentId: 'f_actions', isFolder: false },
-          { id: 'a_read', label: 'read', emoji: '📖', fk: 'verb', parentId: 'f_actions', isFolder: false },
-          { id: 'a_watch', label: 'watch', emoji: '📺', fk: 'verb', parentId: 'f_actions', isFolder: false },
-          { id: 'a_hug', label: 'hug', emoji: '🫂', fk: 'verb', parentId: 'f_actions', isFolder: false },
-          { id: 'a_wash', label: 'wash', emoji: '🧼', fk: 'verb', parentId: 'f_actions', isFolder: false },
-          { id: 'a_walk', label: 'walk', emoji: '🚶‍♀️', fk: 'verb', parentId: 'f_actions', isFolder: false },
-          { id: 'a_jump', label: 'jump', emoji: '🤸', fk: 'verb', parentId: 'f_actions', isFolder: false },
-
-          // ---- Folder: Feelings ----
-          { id: 'fe_happy', label: 'happy', emoji: '😄', fk: 'descriptor', parentId: 'f_feelings', isFolder: false },
-          { id: 'fe_sad', label: 'sad', emoji: '😢', fk: 'descriptor', parentId: 'f_feelings', isFolder: false },
-          { id: 'fe_mad', label: 'mad', emoji: '😠', fk: 'descriptor', parentId: 'f_feelings', isFolder: false },
-          { id: 'fe_scared', label: 'scared', emoji: '😨', fk: 'descriptor', parentId: 'f_feelings', isFolder: false },
-          { id: 'fe_tired', label: 'tired', emoji: '🥱', fk: 'descriptor', parentId: 'f_feelings', isFolder: false },
-          { id: 'fe_sick', label: 'sick', emoji: '🤒', fk: 'descriptor', parentId: 'f_feelings', isFolder: false },
-          { id: 'fe_excited', label: 'excited', emoji: '🤩', fk: 'descriptor', parentId: 'f_feelings', isFolder: false },
-          { id: 'fe_calm', label: 'calm', emoji: '😌', fk: 'descriptor', parentId: 'f_feelings', isFolder: false },
-
-          // ---- Folder: Food ----
-          { id: 'fo_water', label: 'water', emoji: '💧', fk: 'noun', parentId: 'f_food', isFolder: false },
-          { id: 'fo_milk', label: 'milk', emoji: '🥛', fk: 'noun', parentId: 'f_food', isFolder: false },
-          { id: 'fo_juice', label: 'juice', emoji: '🧃', fk: 'noun', parentId: 'f_food', isFolder: false },
-          { id: 'fo_snack', label: 'snack', emoji: '🥨', fk: 'noun', parentId: 'f_food', isFolder: false },
-          { id: 'fo_apple', label: 'apple', emoji: '🍎', fk: 'noun', parentId: 'f_food', isFolder: false },
-          { id: 'fo_pizza', label: 'pizza', emoji: '🍕', fk: 'noun', parentId: 'f_food', isFolder: false },
-          { id: 'fo_chicken', label: 'chicken', emoji: '🍗', fk: 'noun', parentId: 'f_food', isFolder: false },
-          { id: 'fo_cookie', label: 'cookie', emoji: '🍪', fk: 'noun', parentId: 'f_food', isFolder: false },
-          { id: 'fo_crackers', label: 'crackers', emoji: '🍘', fk: 'noun', parentId: 'f_food', isFolder: false },
-          { id: 'fo_icecream', label: 'ice cream', emoji: '🍦', fk: 'noun', parentId: 'f_food', isFolder: false },
-
-          // ---- Folder: Places ----
-          { id: 'pl_home', label: 'home', emoji: '🏠', fk: 'noun', parentId: 'f_places', isFolder: false },
-          { id: 'pl_school', label: 'school', emoji: '🏫', fk: 'noun', parentId: 'f_places', isFolder: false },
-          { id: 'pl_park', label: 'park', emoji: '🛝', fk: 'noun', parentId: 'f_places', isFolder: false },
-          { id: 'pl_car', label: 'car', emoji: '🚗', fk: 'noun', parentId: 'f_places', isFolder: false },
-          { id: 'pl_bathroom', label: 'bathroom', emoji: '🚽', fk: 'noun', parentId: 'f_places', isFolder: false },
-          { id: 'pl_bed', label: 'bed', emoji: '🛏️', fk: 'noun', parentId: 'f_places', isFolder: false },
-          { id: 'pl_outside', label: 'outside', emoji: '🌳', fk: 'noun', parentId: 'f_places', isFolder: false },
-          { id: 'pl_store', label: 'store', emoji: '🛒', fk: 'noun', parentId: 'f_places', isFolder: false },
-
-          // ---- Folder: Social ----
-          { id: 'so_please', label: 'please', emoji: '🙏', fk: 'social', parentId: 'f_social', isFolder: false },
-          { id: 'so_thankyou', label: 'thank you', emoji: '💛', fk: 'social', parentId: 'f_social', isFolder: false },
-          { id: 'so_sorry', label: 'sorry', emoji: '🥺', fk: 'social', parentId: 'f_social', isFolder: false },
-          { id: 'so_excuseme', label: 'excuse me', emoji: '🙋‍♀️', fk: 'social', parentId: 'f_social', isFolder: false },
-          { id: 'so_iloveyou', label: 'I love you', emoji: '❤️', fk: 'social', parentId: 'f_social', isFolder: false },
-          { id: 'so_wait', label: 'wait', emoji: '✋', fk: 'social', parentId: 'f_social', isFolder: false },
-
-          // ---- Folder: Questions ----
-          { id: 'q_whatthat', label: 'What is that?', emoji: '❓', fk: 'question', parentId: 'f_questions', isFolder: false },
-          { id: 'q_wheregoing', label: 'Where are we going?', emoji: '🚗', fk: 'question', parentId: 'f_questions', isFolder: false },
-          { id: 'q_canihave', label: 'Can I have that?', emoji: '🤲', fk: 'question', parentId: 'f_questions', isFolder: false },
-          { id: 'q_needhelp', label: 'I need help', emoji: '🤝', fk: 'question', parentId: 'f_questions', isFolder: false },
-          { id: 'q_canweplay', label: 'Can we play?', emoji: '🧸', fk: 'question', parentId: 'f_questions', isFolder: false },
-          { id: 'q_alldone', label: 'Are we all done?', emoji: '🏁', fk: 'question', parentId: 'f_questions', isFolder: false },
-
-          // ---- Folder: Time ----
-          { id: 't_now', label: 'now', emoji: '👇', fk: 'descriptor', parentId: 'f_time', isFolder: false },
-          { id: 't_later', label: 'later', emoji: '⏳', fk: 'descriptor', parentId: 'f_time', isFolder: false },
-          { id: 't_today', label: 'today', emoji: '📅', fk: 'descriptor', parentId: 'f_time', isFolder: false },
-          { id: 't_tomorrow', label: 'tomorrow', emoji: '🌅', fk: 'descriptor', parentId: 'f_time', isFolder: false },
-          { id: 't_morning', label: 'morning', emoji: '☀️', fk: 'descriptor', parentId: 'f_time', isFolder: false },
-          { id: 't_night', label: 'night', emoji: '🌙', fk: 'descriptor', parentId: 'f_time', isFolder: false }
-        ]
-      };
-    }
-
-    /* ==========================================================================
-       4. SPEECH SYNTHESIS (iPadOS Safari Friendly + Female Voice Preference)
-       ========================================================================== */
-    const PREFERRED_FEMALE_VOICES = [
-      'samantha', 'ava', 'nicky', 'karen', 'tessa', 'moira', 'zira', 'google us english'
-    ];
-
-    function findPreferredFemaleVoice(voices) {
-      const english = voices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
-      for (const keyword of PREFERRED_FEMALE_VOICES) {
-        const match = english.find(v => v.name.toLowerCase().includes(keyword));
-        if (match) return match;
-      }
-      return english[0] || voices[0] || null;
-    }
-
-    function getSelectedVoice() {
-      if (!availableVoices.length) return null;
-      if (appState.settings.voiceURI) {
-        const byURI = availableVoices.find(v => v.voiceURI === appState.settings.voiceURI);
-        if (byURI) return byURI;
-      }
-      if (appState.settings.voiceName) {
-        const byName = availableVoices.find(v => v.name === appState.settings.voiceName);
-        if (byName) return byName;
-      }
-      return findPreferredFemaleVoice(availableVoices);
-    }
-
-    function loadVoices() {
-      if (!('speechSynthesis' in window)) return;
-      const all = window.speechSynthesis.getVoices() || [];
-      if (!all.length) {
-        populateVoiceSelect();
-        return;
+      /* ==========================================================================
+         1. SAFE ID HELPER & DEFAULT STARTER VOCABULARY
+         ========================================================================== */
+      function generateSafeId(prefix) {
+        return (prefix || 'id_') + Date.now() + '_' + Math.random().toString(36).slice(2, 9);
       }
 
-      // Sort English voices first, then alphabetically by name
-      availableVoices = [...all].sort((a, b) => {
-        const aEn = (a.lang || '').toLowerCase().startsWith('en') ? 0 : 1;
-        const bEn = (b.lang || '').toLowerCase().startsWith('en') ? 0 : 1;
-        if (aEn !== bEn) return aEn - bEn;
-        return a.name.localeCompare(b.name);
-      });
+      function getDefaultState() {
+        return {
+          settings: {
+            gridCols: 7,
+            speakOnTap: true,
+            voiceURI: '',
+            voiceName: '',
+            rate: 0.95,
+            pin: '1234'
+          },
+          history: [], // Array of word tile IDs (never folders)
+          tiles: [
+            // Row 1: Pronouns (yellow)
+            { id: 'w_i', label: 'I', emoji: '☝️', fk: 'pronoun', parentId: null, isFolder: false },
+            { id: 'w_you', label: 'you', emoji: '👉', fk: 'pronoun', parentId: null, isFolder: false },
+            { id: 'w_it', label: 'it', emoji: '🔘', fk: 'pronoun', parentId: null, isFolder: false },
+            { id: 'w_me', label: 'me', emoji: '🙋', fk: 'pronoun', parentId: null, isFolder: false },
+            { id: 'w_my', label: 'my', emoji: '🤲', fk: 'pronoun', parentId: null, isFolder: false },
+            { id: 'w_mine', label: 'mine', emoji: '🤗', fk: 'pronoun', parentId: null, isFolder: false },
+            { id: 'w_your', label: 'your', emoji: '🎁', fk: 'pronoun', parentId: null, isFolder: false },
 
-      // Auto-select a preferred female English voice on first load if none saved
-      if (!appState.settings.voiceURI && !appState.settings.voiceName) {
-        const preferred = findPreferredFemaleVoice(availableVoices);
-        if (preferred) {
-          appState.settings.voiceURI = preferred.voiceURI;
-          appState.settings.voiceName = preferred.name;
+            // Row 2: Verbs (green)
+            { id: 'w_want', label: 'want', emoji: '🙌', fk: 'verb', parentId: null, isFolder: false },
+            { id: 'w_go', label: 'go', emoji: '🚶', fk: 'verb', parentId: null, isFolder: false },
+            { id: 'w_like', label: 'like', emoji: '😊', fk: 'verb', parentId: null, isFolder: false },
+            { id: 'w_help', label: 'help', emoji: '🤝', fk: 'verb', parentId: null, isFolder: false },
+            { id: 'w_stop', label: 'stop', emoji: '🛑', fk: 'verb', parentId: null, isFolder: false },
+            { id: 'w_need', label: 'need', emoji: '🙏', fk: 'verb', parentId: null, isFolder: false },
+            { id: 'w_can', label: 'can', emoji: '💪', fk: 'verb', parentId: null, isFolder: false },
+
+            // Row 3: Responses & Descriptors (pink / blue)
+            { id: 'w_yes', label: 'yes', emoji: '✅', fk: 'social', parentId: null, isFolder: false },
+            { id: 'w_no', label: 'no', emoji: '❌', fk: 'social', parentId: null, isFolder: false },
+            { id: 'w_more', label: 'more', emoji: '➕', fk: 'descriptor', parentId: null, isFolder: false },
+            { id: 'w_not', label: 'not', emoji: '🚫', fk: 'descriptor', parentId: null, isFolder: false },
+            { id: 'w_alldone', label: 'all done', emoji: '🏁', fk: 'descriptor', parentId: null, isFolder: false },
+            { id: 'w_different', label: 'different', emoji: '🔀', fk: 'descriptor', parentId: null, isFolder: false },
+            { id: 'w_again', label: 'again', emoji: '🔄', fk: 'descriptor', parentId: null, isFolder: false },
+
+            // Row 4: Pointers & Prepositions (yellow / tan)
+            { id: 'w_this', label: 'this', emoji: '👇', fk: 'pronoun', parentId: null, isFolder: false },
+            { id: 'w_that', label: 'that', emoji: '👆', fk: 'pronoun', parentId: null, isFolder: false },
+            { id: 'w_here', label: 'here', emoji: '📍', fk: 'preposition', parentId: null, isFolder: false },
+            { id: 'w_there', label: 'there', emoji: '🗺️', fk: 'preposition', parentId: null, isFolder: false },
+            { id: 'w_in', label: 'in', emoji: '📥', fk: 'preposition', parentId: null, isFolder: false },
+            { id: 'w_on', label: 'on', emoji: '📦', fk: 'preposition', parentId: null, isFolder: false },
+            { id: 'w_up', label: 'up', emoji: '⬆️', fk: 'preposition', parentId: null, isFolder: false },
+
+            // Row 5: Extra Core & Questions (blue / pink / purple)
+            { id: 'w_dont', label: "don't", emoji: '🙅', fk: 'descriptor', parentId: null, isFolder: false },
+            { id: 'w_same', label: 'same', emoji: '🟰', fk: 'descriptor', parentId: null, isFolder: false },
+            { id: 'w_hi', label: 'hi', emoji: '👋', fk: 'social', parentId: null, isFolder: false },
+            { id: 'w_bye', label: 'bye', emoji: '🖐️', fk: 'social', parentId: null, isFolder: false },
+            { id: 'w_what', label: 'what', emoji: '❓', fk: 'question', parentId: null, isFolder: false },
+            { id: 'w_where', label: 'where', emoji: '🧭', fk: 'question', parentId: null, isFolder: false },
+            { id: 'w_who', label: 'who', emoji: '👤', fk: 'question', parentId: null, isFolder: false },
+
+            // Row 6: Category Folders
+            { id: 'f_people', label: 'People', emoji: '👨‍👩‍👧‍👦', fk: 'noun', parentId: null, isFolder: true },
+            { id: 'f_actions', label: 'Actions', emoji: '🏃', fk: 'verb', parentId: null, isFolder: true },
+            { id: 'f_feelings', label: 'Feelings', emoji: '💛', fk: 'descriptor', parentId: null, isFolder: true },
+            { id: 'f_food', label: 'Food', emoji: '🍽️', fk: 'noun', parentId: null, isFolder: true },
+            { id: 'f_places', label: 'Places', emoji: '🏡', fk: 'noun', parentId: null, isFolder: true },
+            { id: 'f_social', label: 'Social', emoji: '💬', fk: 'social', parentId: null, isFolder: true },
+            { id: 'f_questions', label: 'Questions', emoji: '❔', fk: 'question', parentId: null, isFolder: true },
+            { id: 'f_time', label: 'Time', emoji: '⏰', fk: 'descriptor', parentId: null, isFolder: true },
+
+            // ---- Folder: People ----
+            { id: 'p_mommy', label: 'Mommy', emoji: '👩', fk: 'noun', parentId: 'f_people', isFolder: false },
+            { id: 'p_daddy', label: 'Daddy', emoji: '👨', fk: 'noun', parentId: 'f_people', isFolder: false },
+            { id: 'p_brother', label: 'Brother', emoji: '👦', fk: 'noun', parentId: 'f_people', isFolder: false },
+            { id: 'p_sister', label: 'Sister', emoji: '👧', fk: 'noun', parentId: 'f_people', isFolder: false },
+            { id: 'p_grandma', label: 'Grandma', emoji: '👵', fk: 'noun', parentId: 'f_people', isFolder: false },
+            { id: 'p_grandpa', label: 'Grandpa', emoji: '👴', fk: 'noun', parentId: 'f_people', isFolder: false },
+            { id: 'p_teacher', label: 'Teacher', emoji: '👩‍🏫', fk: 'noun', parentId: 'f_people', isFolder: false },
+            { id: 'p_friend', label: 'Friend', emoji: '🧑‍🤝‍🧑', fk: 'noun', parentId: 'f_people', isFolder: false },
+
+            // ---- Folder: Actions ----
+            { id: 'a_eat', label: 'eat', emoji: '🍴', fk: 'verb', parentId: 'f_actions', isFolder: false },
+            { id: 'a_drink', label: 'drink', emoji: '🥤', fk: 'verb', parentId: 'f_actions', isFolder: false },
+            { id: 'a_play', label: 'play', emoji: '🧸', fk: 'verb', parentId: 'f_actions', isFolder: false },
+            { id: 'a_sleep', label: 'sleep', emoji: '😴', fk: 'verb', parentId: 'f_actions', isFolder: false },
+            { id: 'a_read', label: 'read', emoji: '📖', fk: 'verb', parentId: 'f_actions', isFolder: false },
+            { id: 'a_watch', label: 'watch', emoji: '📺', fk: 'verb', parentId: 'f_actions', isFolder: false },
+            { id: 'a_hug', label: 'hug', emoji: '🫂', fk: 'verb', parentId: 'f_actions', isFolder: false },
+            { id: 'a_wash', label: 'wash', emoji: '🧼', fk: 'verb', parentId: 'f_actions', isFolder: false },
+
+            // ---- Folder: Feelings ----
+            { id: 'fe_happy', label: 'happy', emoji: '😄', fk: 'descriptor', parentId: 'f_feelings', isFolder: false },
+            { id: 'fe_sad', label: 'sad', emoji: '😢', fk: 'descriptor', parentId: 'f_feelings', isFolder: false },
+            { id: 'fe_mad', label: 'mad', emoji: '😠', fk: 'descriptor', parentId: 'f_feelings', isFolder: false },
+            { id: 'fe_tired', label: 'tired', emoji: '🥱', fk: 'descriptor', parentId: 'f_feelings', isFolder: false },
+            { id: 'fe_scared', label: 'scared', emoji: '😨', fk: 'descriptor', parentId: 'f_feelings', isFolder: false },
+            { id: 'fe_hurt', label: 'hurt', emoji: '🤕', fk: 'descriptor', parentId: 'f_feelings', isFolder: false },
+            { id: 'fe_excited', label: 'excited', emoji: '🤩', fk: 'descriptor', parentId: 'f_feelings', isFolder: false },
+            { id: 'fe_hungry', label: 'hungry', emoji: '🍽️', fk: 'descriptor', parentId: 'f_feelings', isFolder: false },
+            { id: 'fe_thirsty', label: 'thirsty', emoji: '💧', fk: 'descriptor', parentId: 'f_feelings', isFolder: false },
+
+            // ---- Folder: Food ----
+            { id: 'fo_water', label: 'water', emoji: '💧', fk: 'noun', parentId: 'f_food', isFolder: false },
+            { id: 'fo_milk', label: 'milk', emoji: '🥛', fk: 'noun', parentId: 'f_food', isFolder: false },
+            { id: 'fo_juice', label: 'juice', emoji: '🧃', fk: 'noun', parentId: 'f_food', isFolder: false },
+            { id: 'fo_snack', label: 'snack', emoji: '🥨', fk: 'noun', parentId: 'f_food', isFolder: false },
+            { id: 'fo_apple', label: 'apple', emoji: '🍎', fk: 'noun', parentId: 'f_food', isFolder: false },
+            { id: 'fo_pizza', label: 'pizza', emoji: '🍕', fk: 'noun', parentId: 'f_food', isFolder: false },
+            { id: 'fo_chicken', label: 'chicken', emoji: '🍗', fk: 'noun', parentId: 'f_food', isFolder: false },
+            { id: 'fo_crackers', label: 'crackers', emoji: '🍘', fk: 'noun', parentId: 'f_food', isFolder: false },
+
+            // ---- Folder: Places ----
+            { id: 'pl_home', label: 'home', emoji: '🏠', fk: 'noun', parentId: 'f_places', isFolder: false },
+            { id: 'pl_school', label: 'school', emoji: '🏫', fk: 'noun', parentId: 'f_places', isFolder: false },
+            { id: 'pl_park', label: 'park', emoji: '🛝', fk: 'noun', parentId: 'f_places', isFolder: false },
+            { id: 'pl_car', label: 'car', emoji: '🚗', fk: 'noun', parentId: 'f_places', isFolder: false },
+            { id: 'pl_bathroom', label: 'bathroom', emoji: '🚽', fk: 'noun', parentId: 'f_places', isFolder: false },
+            { id: 'pl_bed', label: 'bed', emoji: '🛏️', fk: 'noun', parentId: 'f_places', isFolder: false },
+            { id: 'pl_outside', label: 'outside', emoji: '🌳', fk: 'noun', parentId: 'f_places', isFolder: false },
+
+            // ---- Folder: Social ----
+            { id: 'so_please', label: 'please', emoji: '🙏', fk: 'social', parentId: 'f_social', isFolder: false },
+            { id: 'so_thankyou', label: 'thank you', emoji: '💛', fk: 'social', parentId: 'f_social', isFolder: false },
+            { id: 'so_sorry', label: 'sorry', emoji: '🥺', fk: 'social', parentId: 'f_social', isFolder: false },
+            { id: 'so_excuseme', label: 'excuse me', emoji: '🙋‍♀️', fk: 'social', parentId: 'f_social', isFolder: false },
+            { id: 'so_loveyou', label: 'love you', emoji: '❤️', fk: 'social', parentId: 'f_social', isFolder: false },
+            { id: 'so_wait', label: 'wait', emoji: '✋', fk: 'social', parentId: 'f_social', isFolder: false },
+
+            // ---- Folder: Questions ----
+            { id: 'q_whatthat', label: 'What is that?', emoji: '❓', fk: 'question', parentId: 'f_questions', isFolder: false },
+            { id: 'q_wheregoing', label: 'Where are we going?', emoji: '🚗', fk: 'question', parentId: 'f_questions', isFolder: false },
+            { id: 'q_canihave', label: 'Can I have?', emoji: '🤲', fk: 'question', parentId: 'f_questions', isFolder: false },
+            { id: 'q_helpme', label: 'Help me please', emoji: '🤝', fk: 'question', parentId: 'f_questions', isFolder: false },
+            { id: 'q_alldone', label: 'All done?', emoji: '🏁', fk: 'question', parentId: 'f_questions', isFolder: false },
+
+            // ---- Folder: Time ----
+            { id: 't_now', label: 'now', emoji: '👇', fk: 'descriptor', parentId: 'f_time', isFolder: false },
+            { id: 't_later', label: 'later', emoji: '⏳', fk: 'descriptor', parentId: 'f_time', isFolder: false },
+            { id: 't_today', label: 'today', emoji: '📅', fk: 'descriptor', parentId: 'f_time', isFolder: false },
+            { id: 't_tomorrow', label: 'tomorrow', emoji: '🌅', fk: 'descriptor', parentId: 'f_time', isFolder: false },
+            { id: 't_morning', label: 'morning', emoji: '☀️', fk: 'descriptor', parentId: 'f_time', isFolder: false },
+            { id: 't_night', label: 'night', emoji: '🌙', fk: 'descriptor', parentId: 'f_time', isFolder: false }
+          ]
+        };
+      }
+
+      /* ==========================================================================
+         2. IN-MEMORY APPLICATION STATE (READY IMMEDIATELY)
+         ========================================================================== */
+      let appState = getDefaultState();
+      let customPhotos = {};
+      let sentence = [];
+      let currentView = 'home'; // 'home' | 'folder' | 'history' | 'search'
+      let activeFolderId = null;
+      let isTypeMode = false;
+      let isEditMode = false;
+      let availableVoices = [];
+      let pendingPhotoDataUrl = null;
+      let pendingPhotoRemoved = false;
+      let selectedFk = 'noun';
+      let storageBlocked = false;
+
+      /* ==========================================================================
+         3. BULLETPROOF INDEXEDDB + LOCALSTORAGE FALLBACK (1500ms TIMEOUT)
+         ========================================================================== */
+      const DB_NAME = 'WordBoardAAC_DB';
+      const DB_VERSION = 1;
+      const LS_KEY = 'WordBoardAAC_State_v1';
+      let dbInstance = null;
+
+      function withTimeout(promise, ms) {
+        return new Promise((resolve, reject) => {
+          const timer = setTimeout(() => reject(new Error('Storage timeout')), ms);
+          promise.then(
+            (val) => { clearTimeout(timer); resolve(val); },
+            (err) => { clearTimeout(timer); reject(err); }
+          );
+        });
+      }
+
+      function openDB() {
+        if (dbInstance) return Promise.resolve(dbInstance);
+        if (!('indexedDB' in window)) {
+          return Promise.reject(new Error('IndexedDB unavailable'));
         }
-      }
-
-      populateVoiceSelect();
-    }
-
-    function populateVoiceSelect() {
-      const sel = document.getElementById('voiceSelect');
-      sel.innerHTML = '';
-
-      if (!availableVoices.length) {
-        const opt = document.createElement('option');
-        opt.value = '';
-        opt.textContent = 'Default Device Voice (tap Refresh Voices)';
-        sel.appendChild(opt);
-        return;
-      }
-
-      const activeVoice = getSelectedVoice();
-      const englishVoices = availableVoices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
-      const otherVoices = availableVoices.filter(v => !(v.lang || '').toLowerCase().startsWith('en'));
-
-      const appendGroup = (label, list) => {
-        if (!list.length) return;
-        const group = document.createElement('optgroup');
-        group.label = label;
-        list.forEach(v => {
-          const opt = document.createElement('option');
-          opt.value = v.voiceURI;
-          opt.dataset.name = v.name;
-          opt.textContent = `${v.name} (${v.lang})`;
-          if (activeVoice && v.voiceURI === activeVoice.voiceURI) {
-            opt.selected = true;
+        const openPromise = new Promise((resolve, reject) => {
+          try {
+            const req = window.indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains('state')) {
+                db.createObjectStore('state');
+              }
+              if (!db.objectStoreNames.contains('photos')) {
+                db.createObjectStore('photos');
+              }
+            };
+            req.onsuccess = (e) => {
+              dbInstance = e.target.result;
+              resolve(dbInstance);
+            };
+            req.onerror = () => reject(req.error || new Error('IndexedDB open error'));
+            req.onblocked = () => reject(new Error('IndexedDB blocked'));
+          } catch (err) {
+            reject(err);
           }
-          group.appendChild(opt);
         });
-        sel.appendChild(group);
-      };
-
-      appendGroup('English Voices', englishVoices);
-      appendGroup('Other Languages', otherVoices);
-    }
-
-    function speakText(text, highlightSpeakBtn = false) {
-      if (!text || !text.trim() || !('speechSynthesis' in window)) return;
-      try {
-        // Always cancel any queued speech so iOS Safari never gets stuck
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text.trim());
-        utter.rate = appState.settings.rate || 0.95;
-        const chosen = getSelectedVoice();
-        if (chosen) utter.voice = chosen;
-
-        const btnSpeak = document.getElementById('btnSpeak');
-        if (highlightSpeakBtn) {
-          btnSpeak.classList.add('speaking');
-          utter.onend = () => btnSpeak.classList.remove('speaking');
-          utter.onerror = () => btnSpeak.classList.remove('speaking');
-        }
-        window.speechSynthesis.speak(utter);
-      } catch (err) {
-        console.error('Speech error:', err);
-      }
-    }
-
-    /* ==========================================================================
-       5. RENDERING THE BOARD & SENTENCE BAR
-       ========================================================================== */
-    function applyGridColumns() {
-      document.documentElement.style.setProperty('--grid-cols', appState.settings.gridCols);
-    }
-
-    function renderSentenceBar() {
-      const container = document.getElementById('sentenceChips');
-      container.innerHTML = '';
-
-      if (sentence.length === 0) {
-        const ph = document.createElement('span');
-        ph.className = 'sentence-placeholder';
-        ph.textContent = 'Tap words to build a sentence...';
-        container.appendChild(ph);
-        return;
+        return withTimeout(openPromise, 1500);
       }
 
-      sentence.forEach((item, index) => {
-        const chip = document.createElement('button');
-        chip.className = `chip fk-${item.fk || 'noun'}`;
-        chip.style.backgroundColor = `var(--fk-${item.fk || 'noun'}-bg)`;
-        chip.style.borderColor = `var(--fk-${item.fk || 'noun'}-bd)`;
-        chip.title = 'Tap to remove';
-
-        const iconWrap = document.createElement('span');
-        iconWrap.className = 'chip-icon';
-        if (customPhotos[item.id]) {
-          const img = document.createElement('img');
-          img.src = customPhotos[item.id];
-          img.alt = item.label;
-          iconWrap.appendChild(img);
-        } else {
-          iconWrap.textContent = item.emoji || '💬';
+      async function dbGet(storeName, key) {
+        try {
+          const db = await openDB();
+          return await withTimeout(new Promise((resolve, reject) => {
+            const tx = db.transaction(storeName, 'readonly');
+            const req = tx.objectStore(storeName).get(key);
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          }), 1500);
+        } catch (err) {
+          return null;
         }
+      }
 
-        const textSpan = document.createElement('span');
-        textSpan.textContent = item.label;
+      async function dbPut(storeName, key, val) {
+        try {
+          const db = await openDB();
+          await withTimeout(new Promise((resolve, reject) => {
+            const tx = db.transaction(storeName, 'readwrite');
+            tx.objectStore(storeName).put(val, key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          }), 1500);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
 
-        chip.appendChild(iconWrap);
-        chip.appendChild(textSpan);
-        chip.addEventListener('click', () => {
-          sentence.splice(index, 1);
+      async function dbDelete(storeName, key) {
+        try {
+          const db = await openDB();
+          await withTimeout(new Promise((resolve, reject) => {
+            const tx = db.transaction(storeName, 'readwrite');
+            tx.objectStore(storeName).delete(key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          }), 1500);
+        } catch (err) {
+          // Silently ignore when storage is blocked
+        }
+      }
+
+      async function dbClearStore(storeName) {
+        try {
+          const db = await openDB();
+          await withTimeout(new Promise((resolve, reject) => {
+            const tx = db.transaction(storeName, 'readwrite');
+            tx.objectStore(storeName).clear();
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          }), 1500);
+        } catch (err) {
+          // Silently ignore
+        }
+      }
+
+      async function dbGetAllPhotos() {
+        try {
+          const db = await openDB();
+          return await withTimeout(new Promise((resolve, reject) => {
+            const tx = db.transaction('photos', 'readonly');
+            const store = tx.objectStore('photos');
+            const result = {};
+            const cursorReq = store.openCursor();
+            cursorReq.onsuccess = (e) => {
+              const cursor = e.target.result;
+              if (cursor) {
+                result[cursor.key] = cursor.value;
+                cursor.continue();
+              } else {
+                resolve(result);
+              }
+            };
+            cursorReq.onerror = () => reject(cursorReq.error);
+          }), 1500);
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function saveLocalStorageFallback(stateObj) {
+        try {
+          window.localStorage.setItem(LS_KEY, JSON.stringify(stateObj));
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function loadLocalStorageFallback() {
+        try {
+          const raw = window.localStorage.getItem(LS_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      async function saveState() {
+        const idbOk = await dbPut('state', 'appState', appState);
+        const lsOk = saveLocalStorageFallback(appState);
+        if (!idbOk && !lsOk) {
+          storageBlocked = true;
+        }
+      }
+
+      async function hydrateFromStorage() {
+        try {
+          const savedIdb = await dbGet('state', 'appState');
+          const savedLs = savedIdb ? null : loadLocalStorageFallback();
+          const loaded = savedIdb || savedLs;
+
+          if (loaded && Array.isArray(loaded.tiles) && loaded.tiles.length > 0) {
+            appState = {
+              settings: Object.assign(getDefaultState().settings, loaded.settings || {}),
+              history: Array.isArray(loaded.history) ? loaded.history : [],
+              tiles: loaded.tiles
+            };
+          } else {
+            await saveState();
+          }
+
+          const photos = await dbGetAllPhotos();
+          if (photos && Object.keys(photos).length > 0) {
+            customPhotos = photos;
+          }
+
+          applyGridColumns();
           renderSentenceBar();
-        });
-        container.appendChild(chip);
-      });
-
-      // Auto-scroll to newest word
-      container.scrollLeft = container.scrollWidth;
-    }
-
-    function renderBoard() {
-      const grid = document.getElementById('wordGrid');
-      const viewBanner = document.getElementById('viewBanner');
-      const viewBannerTitle = document.getElementById('viewBannerTitle');
-      const searchBanner = document.getElementById('searchBanner');
-      const editBanner = document.getElementById('editBanner');
-      const boardContainer = document.getElementById('boardContainer');
-
-      // Update active button highlights
-      document.getElementById('btnHistory').classList.toggle('active', currentView === 'history');
-      document.getElementById('btnFind').classList.toggle('active', currentView === 'search');
-      document.getElementById('btnType').classList.toggle('active', isTypeMode);
-
-      // Edit Mode styling
-      boardContainer.classList.toggle('edit-mode-active', isEditMode);
-      editBanner.classList.toggle('visible', isEditMode);
-
-      // Determine tiles to display
-      let tilesToShow = [];
-      viewBanner.classList.remove('visible');
-      searchBanner.classList.remove('visible');
-
-      if (currentView === 'home') {
-        tilesToShow = appState.tiles.filter(t => t.parentId === null);
-      } else if (currentView === 'folder') {
-        const folder = appState.tiles.find(t => t.id === activeFolderId);
-        viewBannerTitle.textContent = folder ? `${folder.emoji || '📁'} ${folder.label}` : 'Folder';
-        viewBanner.classList.add('visible');
-        tilesToShow = appState.tiles.filter(t => t.parentId === activeFolderId);
-      } else if (currentView === 'history') {
-        viewBannerTitle.textContent = '🕒 Recently Used Words';
-        viewBanner.classList.add('visible');
-        tilesToShow = appState.history
-          .map(id => appState.tiles.find(t => t.id === id && !t.isFolder))
-          .filter(Boolean);
-      } else if (currentView === 'search') {
-        searchBanner.classList.add('visible');
-        const q = document.getElementById('searchInput').value.trim().toLowerCase();
-        tilesToShow = appState.tiles.filter(t => {
-          if (t.isFolder) return false;
-          if (!q) return true;
-          return t.label.toLowerCase().includes(q);
-        });
+          renderBoard();
+        } catch (err) {
+          storageBlocked = true;
+        }
       }
 
-      grid.innerHTML = '';
+      /* ==========================================================================
+         4. SPEECH SYNTHESIS (SAFE FEATURE CHECKS + FEMALE VOICE PREFERENCE)
+         ========================================================================== */
+      const PREFERRED_FEMALE_VOICES = [
+        'samantha', 'ava', 'nicky', 'karen', 'tessa', 'moira', 'zira', 'google us english', 'female'
+      ];
 
-      if (tilesToShow.length === 0) {
-        const empty = document.createElement('div');
-        empty.className = 'empty-state';
-        empty.textContent = currentView === 'history'
-          ? 'No words used yet. Tap words on the board and they will appear here!'
-          : currentView === 'search'
-          ? 'No matching words found.'
-          : 'This folder is empty. Use Caregiver Mode to add words.';
-        grid.appendChild(empty);
-        return;
+      function findPreferredFemaleVoice(voices) {
+        const english = voices.filter((v) => (v.lang || '').toLowerCase().startsWith('en'));
+        for (let i = 0; i < PREFERRED_FEMALE_VOICES.length; i++) {
+          const kw = PREFERRED_FEMALE_VOICES[i];
+          const match = english.find((v) => (v.name || '').toLowerCase().includes(kw));
+          if (match) return match;
+        }
+        return english[0] || voices[0] || null;
       }
 
-      tilesToShow.forEach(tile => {
-        const el = document.createElement('button');
-        el.className = `tile fk-${tile.fk || 'noun'}${tile.isFolder ? ' is-folder' : ''}`;
-        el.setAttribute('aria-label', tile.label);
+      function getSelectedVoice() {
+        if (!availableVoices.length) return null;
+        if (appState.settings.voiceURI) {
+          const byURI = availableVoices.find((v) => v.voiceURI === appState.settings.voiceURI);
+          if (byURI) return byURI;
+        }
+        if (appState.settings.voiceName) {
+          const byName = availableVoices.find((v) => v.name === appState.settings.voiceName);
+          if (byName) return byName;
+        }
+        return findPreferredFemaleVoice(availableVoices);
+      }
 
-        const media = document.createElement('div');
-        media.className = 'tile-media';
+      function loadVoices() {
+        if (!('speechSynthesis' in window)) {
+          populateVoiceSelect();
+          return;
+        }
+        try {
+          const all = window.speechSynthesis.getVoices() || [];
+          if (!all.length) {
+            populateVoiceSelect();
+            return;
+          }
+          availableVoices = all.slice().sort((a, b) => {
+            const aEn = (a.lang || '').toLowerCase().startsWith('en') ? 0 : 1;
+            const bEn = (b.lang || '').toLowerCase().startsWith('en') ? 0 : 1;
+            if (aEn !== bEn) return aEn - bEn;
+            return (a.name || '').localeCompare(b.name || '');
+          });
 
-        if (customPhotos[tile.id]) {
-          const img = document.createElement('img');
-          img.className = 'tile-photo';
-          img.src = customPhotos[tile.id];
-          img.alt = tile.label;
-          media.appendChild(img);
-        } else {
-          const emoji = document.createElement('span');
-          emoji.className = 'tile-emoji';
-          emoji.textContent = tile.emoji || (tile.isFolder ? '📁' : '💬');
-          media.appendChild(emoji);
+          if (!appState.settings.voiceURI && !appState.settings.voiceName) {
+            const preferred = findPreferredFemaleVoice(availableVoices);
+            if (preferred) {
+              appState.settings.voiceURI = preferred.voiceURI;
+              appState.settings.voiceName = preferred.name;
+            }
+          }
+          populateVoiceSelect();
+        } catch (err) {
+          populateVoiceSelect();
+        }
+      }
+
+      function populateVoiceSelect() {
+        const sel = document.getElementById('voiceSelect');
+        if (!sel) return;
+        sel.innerHTML = '';
+
+        if (!availableVoices.length) {
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = 'Default Device Voice (tap Refresh Voices)';
+          sel.appendChild(opt);
+          return;
         }
 
-        const label = document.createElement('div');
-        label.className = 'tile-label';
-        label.textContent = tile.label;
+        const activeVoice = getSelectedVoice();
+        const englishVoices = availableVoices.filter((v) => (v.lang || '').toLowerCase().startsWith('en'));
+        const otherVoices = availableVoices.filter((v) => !(v.lang || '').toLowerCase().startsWith('en'));
 
-        const editBadge = document.createElement('span');
-        editBadge.className = 'edit-badge';
-        editBadge.textContent = 'EDIT';
+        function appendGroup(label, list) {
+          if (!list.length) return;
+          const group = document.createElement('optgroup');
+          group.label = label;
+          list.forEach((v) => {
+            const opt = document.createElement('option');
+            opt.value = v.voiceURI;
+            opt.dataset.name = v.name;
+            opt.textContent = v.name + ' (' + v.lang + ')';
+            if (activeVoice && v.voiceURI === activeVoice.voiceURI) {
+              opt.selected = true;
+            }
+            group.appendChild(opt);
+          });
+          sel.appendChild(group);
+        }
 
-        el.appendChild(media);
-        el.appendChild(label);
-        el.appendChild(editBadge);
+        appendGroup('English Voices', englishVoices);
+        appendGroup('Other Languages', otherVoices);
+      }
+
+      function speakText(text, highlightSpeakBtn) {
+        if (!text || !text.trim() || !('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text.trim());
+          utter.rate = appState.settings.rate || 0.95;
+          const chosen = getSelectedVoice();
+          if (chosen) utter.voice = chosen;
+
+          const btnSpeak = document.getElementById('btnSpeak');
+          if (highlightSpeakBtn && btnSpeak) {
+            btnSpeak.classList.add('speaking');
+            utter.onend = () => btnSpeak.classList.remove('speaking');
+            utter.onerror = () => btnSpeak.classList.remove('speaking');
+          }
+          window.speechSynthesis.speak(utter);
+        } catch (err) {
+          // Ignore speech errors gracefully
+        }
+      }
+
+      /* ==========================================================================
+         5. RESPONSIVE GRID COLUMNS & BOARD RENDERING
+         ========================================================================== */
+      function applyGridColumns() {
+        const userCols = Number(appState.settings.gridCols) || 7;
+        const w = window.innerWidth || 1024;
+        let effectiveCols = userCols;
+
+        if (w <= 480) {
+          effectiveCols = Math.min(userCols, 3);
+        } else if (w <= 768) {
+          effectiveCols = Math.min(userCols, 4);
+        }
+        document.documentElement.style.setProperty('--cols', String(effectiveCols));
+      }
+
+      function renderSentenceBar() {
+        const container = document.getElementById('sentenceChips');
+        if (!container) return;
+        container.innerHTML = '';
+
+        if (sentence.length === 0) {
+          const ph = document.createElement('span');
+          ph.className = 'sentence-placeholder';
+          ph.textContent = 'Tap words to build a sentence...';
+          container.appendChild(ph);
+          return;
+        }
+
+        sentence.forEach((item, index) => {
+          const chip = document.createElement('button');
+          const fk = item.fk || 'noun';
+          chip.className = 'chip fk-' + fk;
+          chip.style.backgroundColor = 'var(--fk-' + fk + '-bg)';
+          chip.style.borderColor = 'var(--fk-' + fk + '-bd)';
+          chip.title = 'Tap to remove';
+
+          const iconWrap = document.createElement('span');
+          iconWrap.className = 'chip-icon';
+          if (customPhotos[item.id]) {
+            const img = document.createElement('img');
+            img.src = customPhotos[item.id];
+            img.alt = item.label;
+            iconWrap.appendChild(img);
+          } else {
+            iconWrap.textContent = item.emoji || '💬';
+          }
+
+          const textSpan = document.createElement('span');
+          textSpan.textContent = item.label;
+
+          chip.appendChild(iconWrap);
+          chip.appendChild(textSpan);
+          chip.addEventListener('click', () => {
+            sentence.splice(index, 1);
+            renderSentenceBar();
+          });
+          container.appendChild(chip);
+        });
+
+        container.scrollLeft = container.scrollWidth;
+      }
+
+      function renderBoard() {
+        const grid = document.getElementById('wordGrid');
+        const viewBanner = document.getElementById('viewBanner');
+        const viewBannerTitle = document.getElementById('viewBannerTitle');
+        const searchBanner = document.getElementById('searchBanner');
+        const editBanner = document.getElementById('editBanner');
+        const boardContainer = document.getElementById('boardContainer');
+        if (!grid) return;
+
+        document.getElementById('btnHistory').classList.toggle('active', currentView === 'history');
+        document.getElementById('btnFind').classList.toggle('active', currentView === 'search');
+        document.getElementById('btnType').classList.toggle('active', isTypeMode);
+
+        boardContainer.classList.toggle('edit-mode-active', isEditMode);
+        editBanner.classList.toggle('visible', isEditMode);
+
+        let tilesToShow = [];
+        viewBanner.classList.remove('visible');
+        searchBanner.classList.remove('visible');
+
+        if (currentView === 'home') {
+          tilesToShow = appState.tiles.filter((t) => t.parentId === null);
+        } else if (currentView === 'folder') {
+          const folder = appState.tiles.find((t) => t.id === activeFolderId);
+          viewBannerTitle.textContent = folder ? (folder.emoji || '📁') + ' ' + folder.label : 'Folder';
+          viewBanner.classList.add('visible');
+          tilesToShow = appState.tiles.filter((t) => t.parentId === activeFolderId);
+        } else if (currentView === 'history') {
+          viewBannerTitle.textContent = '🕒 Recently Used Words';
+          viewBanner.classList.add('visible');
+          tilesToShow = appState.history
+            .map((id) => appState.tiles.find((t) => t.id === id && !t.isFolder))
+            .filter(Boolean);
+        } else if (currentView === 'search') {
+          searchBanner.classList.add('visible');
+          const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+          tilesToShow = appState.tiles.filter((t) => {
+            if (t.isFolder) return false;
+            if (!q) return true;
+            return (t.label || '').toLowerCase().includes(q);
+          });
+        }
+
+        grid.innerHTML = '';
+
+        if (tilesToShow.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = currentView === 'history'
+            ? 'No words used yet. Tap words on the board and they will appear here!'
+            : currentView === 'search'
+            ? 'No matching words found.'
+            : 'This folder is empty. Use Caregiver Mode to add words.';
+          grid.appendChild(empty);
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        tilesToShow.forEach((tile) => {
+          const el = document.createElement('button');
+          el.type = 'button';
+          el.className = 'tile fk-' + (tile.fk || 'noun') + (tile.isFolder ? ' is-folder' : '');
+          el.setAttribute('aria-label', tile.label);
+
+          const media = document.createElement('div');
+          media.className = 'tile-media';
+
+          if (customPhotos[tile.id]) {
+            const img = document.createElement('img');
+            img.className = 'tile-photo';
+            img.src = customPhotos[tile.id];
+            img.alt = tile.label;
+            media.appendChild(img);
+          } else {
+            const emoji = document.createElement('span');
+            emoji.className = 'tile-emoji';
+            emoji.textContent = tile.emoji || (tile.isFolder ? '📁' : '💬');
+            media.appendChild(emoji);
+          }
+
+          const label = document.createElement('div');
+          label.className = 'tile-label';
+          label.textContent = tile.label;
+
+          const editBadge = document.createElement('span');
+          editBadge.className = 'edit-badge';
+          editBadge.textContent = 'EDIT';
+
+          el.appendChild(media);
+          el.appendChild(label);
+          el.appendChild(editBadge);
+
+          if (tile.isFolder) {
+            const badge = document.createElement('span');
+            badge.className = 'folder-badge';
+            badge.textContent = '›';
+            el.appendChild(badge);
+          }
+
+          el.addEventListener('click', () => handleTileTap(tile));
+          frag.appendChild(el);
+        });
+
+        grid.appendChild(frag);
+      }
+
+      function handleTileTap(tile) {
+        if (isEditMode) {
+          openTileEditor('edit', tile);
+          return;
+        }
 
         if (tile.isFolder) {
-          const badge = document.createElement('span');
-          badge.className = 'folder-badge';
-          badge.textContent = '›';
-          el.appendChild(badge);
+          currentView = 'folder';
+          activeFolderId = tile.id;
+          renderBoard();
+          return;
         }
 
-        el.addEventListener('click', () => handleTileTap(tile));
-        grid.appendChild(el);
-      });
-    }
-
-    function handleTileTap(tile) {
-      if (isEditMode) {
-        openTileEditor('edit', tile);
-        return;
-      }
-
-      if (tile.isFolder) {
-        currentView = 'folder';
-        activeFolderId = tile.id;
-        renderBoard();
-        return;
-      }
-
-      // It's a word tile: exit Type mode if active so chips are visible
-      if (isTypeMode) {
-        toggleTypeMode(false);
-      }
-
-      sentence.push({
-        id: tile.id,
-        label: tile.label,
-        emoji: tile.emoji,
-        fk: tile.fk
-      });
-      renderSentenceBar();
-
-      // Log actual word tile in History (never folders)
-      appState.history = [tile.id, ...appState.history.filter(id => id !== tile.id)].slice(0, 35);
-      saveState();
-
-      if (appState.settings.speakOnTap) {
-        speakText(tile.label, false);
-      }
-    }
-
-    /* ==========================================================================
-       6. TOP BAR INTERACTIONS
-       ========================================================================== */
-    function goHome() {
-      currentView = 'home';
-      activeFolderId = null;
-      renderBoard();
-    }
-
-    function toggleTypeMode(forceState) {
-      isTypeMode = typeof forceState === 'boolean' ? forceState : !isTypeMode;
-      const typeInput = document.getElementById('typeInput');
-      const chips = document.getElementById('sentenceChips');
-
-      if (isTypeMode) {
-        chips.style.display = 'none';
-        typeInput.classList.add('visible');
-        typeInput.focus();
-      } else {
-        typeInput.classList.remove('visible');
-        chips.style.display = 'flex';
-      }
-      document.getElementById('btnType').classList.toggle('active', isTypeMode);
-    }
-
-    document.getElementById('btnHome').addEventListener('click', goHome);
-    document.getElementById('btnBannerBack').addEventListener('click', goHome);
-
-    document.getElementById('btnSpeak').addEventListener('click', () => {
-      if (isTypeMode) {
-        const typed = document.getElementById('typeInput').value.trim();
-        if (typed) speakText(typed, true);
-      } else if (sentence.length > 0) {
-        const phrase = sentence.map(s => s.label).join(' ');
-        speakText(phrase, true);
-      }
-    });
-
-    document.getElementById('btnBackspace').addEventListener('click', () => {
-      if (isTypeMode) {
-        const inp = document.getElementById('typeInput');
-        inp.value = inp.value.slice(0, -1);
-        inp.focus();
-      } else if (sentence.length > 0) {
-        sentence.pop();
-        renderSentenceBar();
-      }
-    });
-
-    document.getElementById('btnClear').addEventListener('click', () => {
-      if (isTypeMode) {
-        document.getElementById('typeInput').value = '';
-        document.getElementById('typeInput').focus();
-      } else {
-        sentence = [];
-        renderSentenceBar();
-      }
-    });
-
-    document.getElementById('btnHistory').addEventListener('click', () => {
-      currentView = currentView === 'history' ? 'home' : 'history';
-      renderBoard();
-    });
-
-    document.getElementById('btnFind').addEventListener('click', () => {
-      if (currentView === 'search') {
-        goHome();
-      } else {
-        currentView = 'search';
-        document.getElementById('searchInput').value = '';
-        renderBoard();
-        setTimeout(() => document.getElementById('searchInput').focus(), 60);
-      }
-    });
-
-    document.getElementById('searchInput').addEventListener('input', () => {
-      if (currentView === 'search') renderBoard();
-    });
-
-    document.getElementById('btnCloseSearch').addEventListener('click', goHome);
-
-    document.getElementById('btnType').addEventListener('click', () => toggleTypeMode());
-
-    document.getElementById('typeInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        const typed = e.target.value.trim();
-        if (typed) speakText(typed, true);
-      }
-    });
-
-    /* ==========================================================================
-       7. KID-PROOF CAREGIVER ACCESS (2-Second Hold OR PIN 1234)
-       ========================================================================== */
-    const btnCaregiver = document.getElementById('btnCaregiver');
-    const holdCircle = document.getElementById('holdCircle');
-    let holdTimer = null;
-    let holdStart = 0;
-    let holdCompleted = false;
-    const HOLD_DURATION = 2000; // 2 seconds
-
-    function startHold(e) {
-      if (e.type === 'mousedown' && e.button !== 0) return;
-      holdCompleted = false;
-      holdStart = Date.now();
-      clearInterval(holdTimer);
-      holdTimer = setInterval(() => {
-        const elapsed = Date.now() - holdStart;
-        const progress = Math.min(elapsed / HOLD_DURATION, 1);
-        holdCircle.style.strokeDashoffset = 150 - (150 * progress);
-        if (progress >= 1) {
-          clearInterval(holdTimer);
-          holdCompleted = true;
-          holdCircle.style.strokeDashoffset = 150;
-          openCaregiverModal();
+        if (isTypeMode) {
+          toggleTypeMode(false);
         }
-      }, 30);
-    }
 
-    function cancelHold() {
-      clearInterval(holdTimer);
-      holdCircle.style.strokeDashoffset = 150;
-    }
-
-    btnCaregiver.addEventListener('mousedown', startHold);
-    btnCaregiver.addEventListener('touchstart', startHold, { passive: true });
-    btnCaregiver.addEventListener('mouseup', cancelHold);
-    btnCaregiver.addEventListener('mouseleave', cancelHold);
-    btnCaregiver.addEventListener('touchend', cancelHold);
-    btnCaregiver.addEventListener('touchcancel', cancelHold);
-
-    btnCaregiver.addEventListener('click', () => {
-      if (holdCompleted) {
-        holdCompleted = false;
-        return;
-      }
-      // Quick tap opens PIN modal
-      openPinModal();
-    });
-
-    let enteredPin = '';
-    function openPinModal() {
-      enteredPin = '';
-      document.getElementById('pinDisplay').textContent = '';
-      openModal('pinModal');
-    }
-
-    document.getElementById('pinGrid').addEventListener('click', (e) => {
-      const key = e.target.closest('.pin-key');
-      if (!key) return;
-      const val = key.dataset.pin;
-      if (val === 'clear') {
-        enteredPin = '';
-      } else if (val === 'back') {
-        enteredPin = enteredPin.slice(0, -1);
-      } else if (enteredPin.length < 4) {
-        enteredPin += val;
-      }
-      document.getElementById('pinDisplay').textContent = '•'.repeat(enteredPin.length);
-
-      if (enteredPin.length === 4) {
-        if (enteredPin === appState.settings.pin) {
-          closeModal('pinModal');
-          openCaregiverModal();
-        } else {
-          showToast('Incorrect PIN (default is 1234)');
-          enteredPin = '';
-          setTimeout(() => { document.getElementById('pinDisplay').textContent = ''; }, 250);
-        }
-      }
-    });
-
-    /* ==========================================================================
-       8. CAREGIVER MODAL & EDIT MODE
-       ========================================================================== */
-    function openCaregiverModal() {
-      // Sync UI controls with current state
-      document.querySelectorAll('#gridSizeSelector .seg-btn').forEach(btn => {
-        btn.classList.toggle('active', Number(btn.dataset.cols) === appState.settings.gridCols);
-      });
-      const sw = document.getElementById('switchSpeakOnTap');
-      sw.classList.toggle('on', appState.settings.speakOnTap);
-      sw.setAttribute('aria-checked', String(appState.settings.speakOnTap));
-
-      document.getElementById('rateSlider').value = appState.settings.rate;
-      document.getElementById('rateValue').textContent = `${Number(appState.settings.rate).toFixed(2)}x`;
-      populateVoiceSelect();
-
-      openModal('caregiverModal');
-    }
-
-    document.getElementById('gridSizeSelector').addEventListener('click', (e) => {
-      const btn = e.target.closest('.seg-btn');
-      if (!btn) return;
-      appState.settings.gridCols = Number(btn.dataset.cols);
-      applyGridColumns();
-      saveState();
-      document.querySelectorAll('#gridSizeSelector .seg-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      showToast(`Grid set to ${appState.settings.gridCols} columns`);
-    });
-
-    document.getElementById('switchSpeakOnTap').addEventListener('click', function () {
-      appState.settings.speakOnTap = !appState.settings.speakOnTap;
-      this.classList.toggle('on', appState.settings.speakOnTap);
-      this.setAttribute('aria-checked', String(appState.settings.speakOnTap));
-      saveState();
-    });
-
-    document.getElementById('voiceSelect').addEventListener('change', (e) => {
-      const selectedOpt = e.target.options[e.target.selectedIndex];
-      appState.settings.voiceURI = e.target.value;
-      appState.settings.voiceName = selectedOpt ? (selectedOpt.dataset.name || '') : '';
-      saveState();
-      speakText('Hello! I want to play.');
-    });
-
-    document.getElementById('btnTestVoice').addEventListener('click', () => {
-      speakText('Hello! I want to play.');
-    });
-
-    document.getElementById('btnRefreshVoices').addEventListener('click', () => {
-      loadVoices();
-      showToast('Device voices refreshed');
-    });
-
-    document.getElementById('rateSlider').addEventListener('input', (e) => {
-      appState.settings.rate = Number(e.target.value);
-      document.getElementById('rateValue').textContent = `${appState.settings.rate.toFixed(2)}x`;
-      saveState();
-    });
-
-    document.getElementById('btnToggleEditMode').addEventListener('click', () => {
-      isEditMode = true;
-      closeModal('caregiverModal');
-      renderBoard();
-    });
-
-    document.getElementById('btnDoneEdit').addEventListener('click', () => {
-      isEditMode = false;
-      renderBoard();
-    });
-
-    document.getElementById('btnOpenCaregiverFromEdit').addEventListener('click', () => {
-      openCaregiverModal();
-    });
-
-    document.getElementById('btnOpenAddWord').addEventListener('click', () => {
-      closeModal('caregiverModal');
-      openTileEditor('addWord');
-    });
-
-    document.getElementById('btnOpenAddFolder').addEventListener('click', () => {
-      closeModal('caregiverModal');
-      openTileEditor('addFolder');
-    });
-
-    /* ==========================================================================
-       9. TILE EDITOR & ON-DEVICE PHOTO COMPRESSION (Canvas -> IndexedDB)
-       ========================================================================== */
-    let selectedFk = 'noun';
-
-    function openTileEditor(mode, tile = null) {
-      document.getElementById('editTileMode').value = mode;
-      document.getElementById('editTileId').value = tile ? tile.id : '';
-      pendingPhotoDataUrl = null;
-      pendingPhotoRemoved = false;
-      document.getElementById('editPhotoInput').value = '';
-
-      const titleEl = document.getElementById('tileEditorTitle');
-      const locGroup = document.getElementById('editLocationGroup');
-      const locSelect = document.getElementById('editLocation');
-      const delBtn = document.getElementById('btnDeleteTile');
-
-      // Populate folder locations
-      locSelect.innerHTML = '<option value="">Home Screen</option>';
-      appState.tiles.filter(t => t.isFolder).forEach(f => {
-        const opt = document.createElement('option');
-        opt.value = f.id;
-        opt.textContent = `Folder: ${f.label}`;
-        locSelect.appendChild(opt);
-      });
-
-      if (mode === 'edit' && tile) {
-        titleEl.textContent = tile.isFolder ? 'Edit Folder' : 'Edit Word Tile';
-        document.getElementById('editLabel').value = tile.label;
-        document.getElementById('editEmoji').value = tile.emoji || '';
-        selectedFk = tile.fk || 'noun';
-        locGroup.style.display = tile.isFolder ? 'none' : 'flex';
-        locSelect.value = tile.parentId || '';
-        delBtn.style.display = 'inline-block';
-        updatePhotoPreview(customPhotos[tile.id] || null, tile.emoji || '✨');
-      } else if (mode === 'addWord') {
-        titleEl.textContent = 'Add New Word';
-        document.getElementById('editLabel').value = '';
-        document.getElementById('editEmoji').value = '⭐';
-        selectedFk = 'noun';
-        locGroup.style.display = 'flex';
-        locSelect.value = currentView === 'folder' && activeFolderId ? activeFolderId : '';
-        delBtn.style.display = 'none';
-        updatePhotoPreview(null, '⭐');
-      } else if (mode === 'addFolder') {
-        titleEl.textContent = 'Add New Folder';
-        document.getElementById('editLabel').value = '';
-        document.getElementById('editEmoji').value = '📁';
-        selectedFk = 'noun';
-        locGroup.style.display = 'none';
-        delBtn.style.display = 'none';
-        updatePhotoPreview(null, '📁');
-      }
-
-      document.querySelectorAll('#colorPickerRow .color-swatch').forEach(sw => {
-        sw.classList.toggle('selected', sw.dataset.fk === selectedFk);
-      });
-
-      openModal('tileEditorModal');
-    }
-
-    function updatePhotoPreview(dataUrl, fallbackEmoji) {
-      const box = document.getElementById('editPhotoPreview');
-      box.innerHTML = '';
-      if (dataUrl) {
-        const img = document.createElement('img');
-        img.src = dataUrl;
-        box.appendChild(img);
-      } else {
-        box.textContent = fallbackEmoji || '✨';
-      }
-    }
-
-    document.getElementById('colorPickerRow').addEventListener('click', (e) => {
-      const sw = e.target.closest('.color-swatch');
-      if (!sw) return;
-      selectedFk = sw.dataset.fk;
-      document.querySelectorAll('#colorPickerRow .color-swatch').forEach(s => s.classList.remove('selected'));
-      sw.classList.add('selected');
-    });
-
-    document.getElementById('editEmoji').addEventListener('input', (e) => {
-      if (!pendingPhotoDataUrl) {
-        const id = document.getElementById('editTileId').value;
-        const existingPhoto = !pendingPhotoRemoved && id ? customPhotos[id] : null;
-        if (!existingPhoto) updatePhotoPreview(null, e.target.value || '✨');
-      }
-    });
-
-    // Resize & compress selected iPad photo to ~300x300 JPEG on an offscreen canvas
-    document.getElementById('editPhotoInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxDim = 300;
-          const canvas = document.createElement('canvas');
-          const scale = Math.min(maxDim / img.width, maxDim / img.height, 1);
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          pendingPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.82);
-          pendingPhotoRemoved = false;
-          updatePhotoPreview(pendingPhotoDataUrl, '');
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById('btnRemovePhoto').addEventListener('click', () => {
-      pendingPhotoDataUrl = null;
-      pendingPhotoRemoved = true;
-      updatePhotoPreview(null, document.getElementById('editEmoji').value || '✨');
-    });
-
-    document.getElementById('btnSaveTile').addEventListener('click', async () => {
-      const mode = document.getElementById('editTileMode').value;
-      const label = document.getElementById('editLabel').value.trim();
-      const emoji = document.getElementById('editEmoji').value.trim() || '💬';
-      const parentId = document.getElementById('editLocation').value || null;
-
-      if (!label) {
-        showToast('Please enter a label');
-        return;
-      }
-
-      let tileId = document.getElementById('editTileId').value;
-
-      if (mode === 'edit') {
-        const tile = appState.tiles.find(t => t.id === tileId);
-        if (tile) {
-          tile.label = label;
-          tile.emoji = emoji;
-          tile.fk = selectedFk;
-          if (!tile.isFolder) tile.parentId = parentId;
-        }
-      } else {
-        tileId = (mode === 'addFolder' ? 'f_' : 'w_') + Date.now();
-        appState.tiles.push({
-          id: tileId,
-          label,
-          emoji,
-          fk: selectedFk,
-          parentId: mode === 'addFolder' ? null : parentId,
-          isFolder: mode === 'addFolder'
+        sentence.push({
+          id: tile.id,
+          label: tile.label,
+          emoji: tile.emoji,
+          fk: tile.fk
         });
+        renderSentenceBar();
+
+        // Log actual word tile in History (never folders)
+        appState.history = [tile.id].concat(appState.history.filter((id) => id !== tile.id)).slice(0, 35);
+        saveState();
+
+        if (appState.settings.speakOnTap) {
+          speakText(tile.label, false);
+        }
       }
 
-      // Persist or remove custom photo in IndexedDB
-      if (pendingPhotoDataUrl) {
-        customPhotos[tileId] = pendingPhotoDataUrl;
-        await dbPut('photos', tileId, pendingPhotoDataUrl);
-      } else if (pendingPhotoRemoved) {
-        delete customPhotos[tileId];
-        await dbDelete('photos', tileId);
-      }
-
-      await saveState();
-      closeModal('tileEditorModal');
-      renderBoard();
-      renderSentenceBar();
-      showToast('Saved!');
-    });
-
-    document.getElementById('btnDeleteTile').addEventListener('click', async () => {
-      const tileId = document.getElementById('editTileId').value;
-      const tile = appState.tiles.find(t => t.id === tileId);
-      if (!tile) return;
-
-      // Remove tile (and any children if it's a folder)
-      appState.tiles = appState.tiles.filter(t => t.id !== tileId && t.parentId !== tileId);
-      appState.history = appState.history.filter(id => id !== tileId);
-      delete customPhotos[tileId];
-      await dbDelete('photos', tileId);
-      await saveState();
-
-      if (activeFolderId === tileId) {
+      /* ==========================================================================
+         6. TOP BAR INTERACTIONS
+         ========================================================================== */
+      function goHome() {
         currentView = 'home';
         activeFolderId = null;
+        renderBoard();
       }
 
-      closeModal('tileEditorModal');
-      renderBoard();
-      showToast('Tile deleted');
-    });
+      function toggleTypeMode(forceState) {
+        isTypeMode = typeof forceState === 'boolean' ? forceState : !isTypeMode;
+        const typeInput = document.getElementById('typeInput');
+        const chips = document.getElementById('sentenceChips');
 
-    /* ==========================================================================
-       10. RESET BOARD
-       ========================================================================== */
-    document.getElementById('btnAskReset').addEventListener('click', () => {
-      closeModal('caregiverModal');
-      openModal('confirmResetModal');
-    });
-
-    document.getElementById('btnConfirmReset').addEventListener('click', async () => {
-      appState = getDefaultState();
-      customPhotos = {};
-      sentence = [];
-      isEditMode = false;
-      currentView = 'home';
-      activeFolderId = null;
-
-      await dbClearStore('photos');
-      await saveState();
-      applyGridColumns();
-      renderSentenceBar();
-      renderBoard();
-      closeModal('confirmResetModal');
-      showToast('Board reset to defaults');
-    });
-
-    /* ==========================================================================
-       11. MODAL & TOAST HELPERS + INITIALIZATION
-       ========================================================================== */
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    document.querySelectorAll('[data-close]').forEach(btn => {
-      btn.addEventListener('click', () => closeModal(btn.dataset.close));
-    });
-
-    document.querySelectorAll('.modal-backdrop').forEach(bg => {
-      bg.addEventListener('click', (e) => {
-        if (e.target === bg) bg.classList.remove('open');
-      });
-    });
-
-    let toastTimeout = null;
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => t.classList.remove('show'), 2200);
-    }
-
-    async function saveState() {
-      try {
-        await dbPut('state', 'appState', appState);
-      } catch (err) {
-        console.error('Failed to save state:', err);
-      }
-    }
-
-    async function init() {
-      try {
-        await openDB();
-        const saved = await dbGet('state', 'appState');
-        if (saved && Array.isArray(saved.tiles)) {
-          appState = saved;
+        if (isTypeMode) {
+          chips.style.display = 'none';
+          typeInput.classList.add('visible');
+          typeInput.focus();
         } else {
-          await saveState();
+          typeInput.classList.remove('visible');
+          chips.style.display = 'flex';
         }
-        customPhotos = await dbGetAllPhotos();
-      } catch (err) {
-        console.error('IndexedDB init error, using memory fallback:', err);
+        document.getElementById('btnType').classList.toggle('active', isTypeMode);
       }
 
-      if ('speechSynthesis' in window) {
-        loadVoices();
-        window.speechSynthesis.onvoiceschanged = loadVoices;
+      /* ==========================================================================
+         7. CAREGIVER ACCESS (2-SECOND HOLD OR PIN 1234)
+         ========================================================================== */
+      let holdTimer = null;
+      let holdStart = 0;
+      let holdCompleted = false;
+      const HOLD_DURATION = 2000;
+      let enteredPin = '';
+
+      function openPinModal() {
+        enteredPin = '';
+        document.getElementById('pinDisplay').textContent = '';
+        openModal('pinModal');
       }
 
-      applyGridColumns();
-      renderSentenceBar();
-      renderBoard();
-    }
+      function openCaregiverModal() {
+        document.getElementById('storageNotice').classList.toggle('visible', storageBlocked);
 
-    window.addEventListener('load', init);
+        document.querySelectorAll('#gridSizeSelector .seg-btn').forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.cols) === Number(appState.settings.gridCols));
+        });
+
+        const sw = document.getElementById('switchSpeakOnTap');
+        sw.classList.toggle('on', !!appState.settings.speakOnTap);
+        sw.setAttribute('aria-checked', String(!!appState.settings.speakOnTap));
+
+        document.getElementById('rateSlider').value = appState.settings.rate;
+        document.getElementById('rateValue').textContent = Number(appState.settings.rate).toFixed(2) + 'x';
+        populateVoiceSelect();
+
+        openModal('caregiverModal');
+      }
+
+      /* ==========================================================================
+         8. TILE EDITOR & ON-DEVICE PHOTO COMPRESSION (MAX 256px)
+         ========================================================================== */
+      function openTileEditor(mode, tile) {
+        document.getElementById('editTileMode').value = mode;
+        document.getElementById('editTileId').value = tile ? tile.id : '';
+        pendingPhotoDataUrl = null;
+        pendingPhotoRemoved = false;
+        document.getElementById('editPhotoInput').value = '';
+
+        const titleEl = document.getElementById('tileEditorTitle');
+        const locGroup = document.getElementById('editLocationGroup');
+        const locSelect = document.getElementById('editLocation');
+        const delBtn = document.getElementById('btnDeleteTile');
+
+        locSelect.innerHTML = '<option value="">Home Screen</option>';
+        appState.tiles.filter((t) => t.isFolder).forEach((f) => {
+          const opt = document.createElement('option');
+          opt.value = f.id;
+          opt.textContent = 'Folder: ' + f.label;
+          locSelect.appendChild(opt);
+        });
+
+        if (mode === 'edit' && tile) {
+          titleEl.textContent = tile.isFolder ? 'Edit Folder' : 'Edit Word Tile';
+          document.getElementById('editLabel').value = tile.label;
+          document.getElementById('editEmoji').value = tile.emoji || '';
+          selectedFk = tile.fk || 'noun';
+          locGroup.style.display = tile.isFolder ? 'none' : 'flex';
+          locSelect.value = tile.parentId || '';
+          delBtn.style.display = 'inline-block';
+          updatePhotoPreview(customPhotos[tile.id] || null, tile.emoji || '✨');
+        } else if (mode === 'addWord') {
+          titleEl.textContent = 'Add New Word';
+          document.getElementById('editLabel').value = '';
+          document.getElementById('editEmoji').value = '⭐';
+          selectedFk = 'noun';
+          locGroup.style.display = 'flex';
+          locSelect.value = currentView === 'folder' && activeFolderId ? activeFolderId : '';
+          delBtn.style.display = 'none';
+          updatePhotoPreview(null, '⭐');
+        } else if (mode === 'addFolder') {
+          titleEl.textContent = 'Add New Folder';
+          document.getElementById('editLabel').value = '';
+          document.getElementById('editEmoji').value = '📁';
+          selectedFk = 'noun';
+          locGroup.style.display = 'none';
+          delBtn.style.display = 'none';
+          updatePhotoPreview(null, '📁');
+        }
+
+        document.querySelectorAll('#colorPickerRow .color-swatch').forEach((sw) => {
+          sw.classList.toggle('selected', sw.dataset.fk === selectedFk);
+        });
+
+        openModal('tileEditorModal');
+      }
+
+      function updatePhotoPreview(dataUrl, fallbackEmoji) {
+        const box = document.getElementById('editPhotoPreview');
+        box.innerHTML = '';
+        if (dataUrl) {
+          const img = document.createElement('img');
+          img.src = dataUrl;
+          box.appendChild(img);
+        } else {
+          box.textContent = fallbackEmoji || '✨';
+        }
+      }
+
+      /* ==========================================================================
+         9. MODAL & TOAST HELPERS
+         ========================================================================== */
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      let toastTimeout = null;
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => t.classList.remove('show'), 2200);
+      }
+
+      /* ==========================================================================
+         10. EVENT BINDING & RENDER-FIRST BOOTSTRAP
+         ========================================================================== */
+      function bindEvents() {
+        document.getElementById('btnHome').addEventListener('click', goHome);
+        document.getElementById('btnBannerBack').addEventListener('click', goHome);
+
+        document.getElementById('btnSpeak').addEventListener('click', () => {
+          if (isTypeMode) {
+            const typed = document.getElementById('typeInput').value.trim();
+            if (typed) speakText(typed, true);
+          } else if (sentence.length > 0) {
+            const phrase = sentence.map((s) => s.label).join(' ');
+            speakText(phrase, true);
+          }
+        });
+
+        document.getElementById('btnBackspace').addEventListener('click', () => {
+          if (isTypeMode) {
+            const inp = document.getElementById('typeInput');
+            inp.value = inp.value.slice(0, -1);
+            inp.focus();
+          } else if (sentence.length > 0) {
+            sentence.pop();
+            renderSentenceBar();
+          }
+        });
+
+        document.getElementById('btnClear').addEventListener('click', () => {
+          if (isTypeMode) {
+            document.getElementById('typeInput').value = '';
+            document.getElementById('typeInput').focus();
+          } else {
+            sentence = [];
+            renderSentenceBar();
+          }
+        });
+
+        document.getElementById('btnHistory').addEventListener('click', () => {
+          currentView = currentView === 'history' ? 'home' : 'history';
+          renderBoard();
+        });
+
+        document.getElementById('btnFind').addEventListener('click', () => {
+          if (currentView === 'search') {
+            goHome();
+          } else {
+            currentView = 'search';
+            document.getElementById('searchInput').value = '';
+            renderBoard();
+            setTimeout(() => document.getElementById('searchInput').focus(), 60);
+          }
+        });
+
+        document.getElementById('searchInput').addEventListener('input', () => {
+          if (currentView === 'search') renderBoard();
+        });
+
+        document.getElementById('btnCloseSearch').addEventListener('click', goHome);
+        document.getElementById('btnType').addEventListener('click', () => toggleTypeMode());
+
+        document.getElementById('typeInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            const typed = e.target.value.trim();
+            if (typed) speakText(typed, true);
+          }
+        });
+
+        // Caregiver hold / tap
+        const btnCaregiver = document.getElementById('btnCaregiver');
+        const holdCircle = document.getElementById('holdCircle');
+
+        function startHold(e) {
+          if (e.type === 'mousedown' && e.button !== 0) return;
+          holdCompleted = false;
+          holdStart = Date.now();
+          clearInterval(holdTimer);
+          holdTimer = setInterval(() => {
+            const elapsed = Date.now() - holdStart;
+            const progress = Math.min(elapsed / HOLD_DURATION, 1);
+            holdCircle.style.strokeDashoffset = 150 - 150 * progress;
+            if (progress >= 1) {
+              clearInterval(holdTimer);
+              holdCompleted = true;
+              holdCircle.style.strokeDashoffset = 150;
+              openCaregiverModal();
+            }
+          }, 30);
+        }
+
+        function cancelHold() {
+          clearInterval(holdTimer);
+          holdCircle.style.strokeDashoffset = 150;
+        }
+
+        btnCaregiver.addEventListener('mousedown', startHold);
+        btnCaregiver.addEventListener('touchstart', startHold, { passive: true });
+        btnCaregiver.addEventListener('mouseup', cancelHold);
+        btnCaregiver.addEventListener('mouseleave', cancelHold);
+        btnCaregiver.addEventListener('touchend', cancelHold);
+        btnCaregiver.addEventListener('touchcancel', cancelHold);
+
+        btnCaregiver.addEventListener('click', () => {
+          if (holdCompleted) {
+            holdCompleted = false;
+            return;
+          }
+          openPinModal();
+        });
+
+        // PIN pad
+        document.getElementById('pinGrid').addEventListener('click', (e) => {
+          const key = e.target.closest('.pin-key');
+          if (!key) return;
+          const val = key.dataset.pin;
+          if (val === 'clear') {
+            enteredPin = '';
+          } else if (val === 'back') {
+            enteredPin = enteredPin.slice(0, -1);
+          } else if (enteredPin.length < 4) {
+            enteredPin += val;
+          }
+          document.getElementById('pinDisplay').textContent = '•'.repeat(enteredPin.length);
+
+          if (enteredPin.length === 4) {
+            if (enteredPin === appState.settings.pin) {
+              closeModal('pinModal');
+              openCaregiverModal();
+            } else {
+              showToast('Incorrect PIN (default is 1234)');
+              enteredPin = '';
+              setTimeout(() => { document.getElementById('pinDisplay').textContent = ''; }, 250);
+            }
+          }
+        });
+
+        // Caregiver settings controls
+        document.getElementById('gridSizeSelector').addEventListener('click', (e) => {
+          const btn = e.target.closest('.seg-btn');
+          if (!btn) return;
+          appState.settings.gridCols = Number(btn.dataset.cols);
+          applyGridColumns();
+          saveState();
+          document.querySelectorAll('#gridSizeSelector .seg-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          showToast('Grid set to ' + appState.settings.gridCols + ' columns');
+        });
+
+        document.getElementById('switchSpeakOnTap').addEventListener('click', function () {
+          appState.settings.speakOnTap = !appState.settings.speakOnTap;
+          this.classList.toggle('on', appState.settings.speakOnTap);
+          this.setAttribute('aria-checked', String(appState.settings.speakOnTap));
+          saveState();
+        });
+
+        document.getElementById('voiceSelect').addEventListener('change', (e) => {
+          const selectedOpt = e.target.options[e.target.selectedIndex];
+          appState.settings.voiceURI = e.target.value;
+          appState.settings.voiceName = selectedOpt ? (selectedOpt.dataset.name || '') : '';
+          saveState();
+          speakText('Hello! I want to play.', false);
+        });
+
+        document.getElementById('btnTestVoice').addEventListener('click', () => {
+          speakText('Hello! I want to play.', false);
+        });
+
+        document.getElementById('btnRefreshVoices').addEventListener('click', () => {
+          loadVoices();
+          showToast('Device voices refreshed');
+        });
+
+        document.getElementById('rateSlider').addEventListener('input', (e) => {
+          appState.settings.rate = Number(e.target.value);
+          document.getElementById('rateValue').textContent = appState.settings.rate.toFixed(2) + 'x';
+          saveState();
+        });
+
+        document.getElementById('btnToggleEditMode').addEventListener('click', () => {
+          isEditMode = true;
+          closeModal('caregiverModal');
+          renderBoard();
+        });
+
+        document.getElementById('btnDoneEdit').addEventListener('click', () => {
+          isEditMode = false;
+          renderBoard();
+        });
+
+        document.getElementById('btnOpenCaregiverFromEdit').addEventListener('click', openCaregiverModal);
+
+        document.getElementById('btnOpenAddWord').addEventListener('click', () => {
+          closeModal('caregiverModal');
+          openTileEditor('addWord');
+        });
+
+        document.getElementById('btnOpenAddFolder').addEventListener('click', () => {
+          closeModal('caregiverModal');
+          openTileEditor('addFolder');
+        });
+
+        // Tile editor controls
+        document.getElementById('colorPickerRow').addEventListener('click', (e) => {
+          const sw = e.target.closest('.color-swatch');
+          if (!sw) return;
+          selectedFk = sw.dataset.fk;
+          document.querySelectorAll('#colorPickerRow .color-swatch').forEach((s) => s.classList.remove('selected'));
+          sw.classList.add('selected');
+        });
+
+        document.getElementById('editEmoji').addEventListener('input', (e) => {
+          if (!pendingPhotoDataUrl) {
+            const id = document.getElementById('editTileId').value;
+            const existingPhoto = !pendingPhotoRemoved && id ? customPhotos[id] : null;
+            if (!existingPhoto) updatePhotoPreview(null, e.target.value || '✨');
+          }
+        });
+
+        document.getElementById('editPhotoInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              const maxDim = 256;
+              const canvas = document.createElement('canvas');
+              const scale = Math.min(maxDim / img.width, maxDim / img.height, 1);
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              pendingPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+              pendingPhotoRemoved = false;
+              updatePhotoPreview(pendingPhotoDataUrl, '');
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+
+        document.getElementById('btnRemovePhoto').addEventListener('click', () => {
+          pendingPhotoDataUrl = null;
+          pendingPhotoRemoved = true;
+          updatePhotoPreview(null, document.getElementById('editEmoji').value || '✨');
+        });
+
+        document.getElementById('btnSaveTile').addEventListener('click', async () => {
+          const mode = document.getElementById('editTileMode').value;
+          const label = document.getElementById('editLabel').value.trim();
+          const emoji = document.getElementById('editEmoji').value.trim() || '💬';
+          const parentId = document.getElementById('editLocation').value || null;
+
+          if (!label) {
+            showToast('Please enter a label');
+            return;
+          }
+
+          let tileId = document.getElementById('editTileId').value;
+
+          if (mode === 'edit') {
+            const tile = appState.tiles.find((t) => t.id === tileId);
+            if (tile) {
+              tile.label = label;
+              tile.emoji = emoji;
+              tile.fk = selectedFk;
+              if (!tile.isFolder) tile.parentId = parentId;
+            }
+          } else {
+            tileId = generateSafeId(mode === 'addFolder' ? 'f_' : 'w_');
+            appState.tiles.push({
+              id: tileId,
+              label: label,
+              emoji: emoji,
+              fk: selectedFk,
+              parentId: mode === 'addFolder' ? null : parentId,
+              isFolder: mode === 'addFolder'
+            });
+          }
+
+          if (pendingPhotoDataUrl) {
+            customPhotos[tileId] = pendingPhotoDataUrl;
+            await dbPut('photos', tileId, pendingPhotoDataUrl);
+          } else if (pendingPhotoRemoved) {
+            delete customPhotos[tileId];
+            await dbDelete('photos', tileId);
+          }
+
+          await saveState();
+          closeModal('tileEditorModal');
+          renderBoard();
+          renderSentenceBar();
+          showToast('Saved!');
+        });
+
+        document.getElementById('btnDeleteTile').addEventListener('click', async () => {
+          const tileId = document.getElementById('editTileId').value;
+          const tile = appState.tiles.find((t) => t.id === tileId);
+          if (!tile) return;
+
+          appState.tiles = appState.tiles.filter((t) => t.id !== tileId && t.parentId !== tileId);
+          appState.history = appState.history.filter((id) => id !== tileId);
+          delete customPhotos[tileId];
+          await dbDelete('photos', tileId);
+          await saveState();
+
+          if (activeFolderId === tileId) {
+            currentView = 'home';
+            activeFolderId = null;
+          }
+
+          closeModal('tileEditorModal');
+          renderBoard();
+          showToast('Tile deleted');
+        });
+
+        // Reset board
+        document.getElementById('btnAskReset').addEventListener('click', () => {
+          closeModal('caregiverModal');
+          openModal('confirmResetModal');
+        });
+
+        document.getElementById('btnConfirmReset').addEventListener('click', async () => {
+          appState = getDefaultState();
+          customPhotos = {};
+          sentence = [];
+          isEditMode = false;
+          currentView = 'home';
+          activeFolderId = null;
+
+          await dbClearStore('photos');
+          try { window.localStorage.removeItem(LS_KEY); } catch (e) {}
+          await saveState();
+          applyGridColumns();
+          renderSentenceBar();
+          renderBoard();
+          closeModal('confirmResetModal');
+          showToast('Board reset to defaults');
+        });
+
+        // Modal close buttons & backdrop clicks
+        document.querySelectorAll('[data-close]').forEach((btn) => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.close));
+        });
+
+        document.querySelectorAll('.modal-backdrop').forEach((bg) => {
+          bg.addEventListener('click', (e) => {
+            if (e.target === bg) bg.classList.remove('open');
+          });
+        });
+
+        window.addEventListener('resize', applyGridColumns);
+      }
+
+      /* ==========================================================================
+         11. SYNCHRONOUS RENDER-FIRST STARTUP
+         ========================================================================== */
+      function boot() {
+        // 1. Immediately render default grid BEFORE any async storage or speech API calls
+        applyGridColumns();
+        renderSentenceBar();
+        renderBoard();
+        bindEvents();
+
+        // 2. Load device voices safely
+        if ('speechSynthesis' in window) {
+          loadVoices();
+          try {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+          } catch (err) {}
+        }
+
+        // 3. Hydrate any saved customizations/photos asynchronously in the background
+        hydrateFromStorage();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
   </script>
 </body>
 </html>
