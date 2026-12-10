@@ -1035,13 +1035,22 @@
         <!-- Speech Settings -->
         <div class="caregiver-section">
           <h3>Voice & Speech</h3>
-          <div class="toggle-row">
-            <span>Speak word immediately when tapped</span>
-            <button class="switch" id="switchSpeakOnTap" role="switch" aria-checked="true"></button>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div class="toggle-row">
+              <span>Speak words when tapped</span>
+              <button class="switch" id="switchSpeakOnTap" role="switch" aria-checked="true"></button>
+            </div>
+            <p style="margin:0; font-size:12px; color:#64748B; line-height:1.4;">
+              When OFF, tapping tiles quietly builds a sentence and only speaks when you press the blue Speak button.
+            </p>
           </div>
           <div class="form-group">
             <label for="voiceSelect">iPad / Device Voice</label>
             <select id="voiceSelect" class="form-select"></select>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+              <button type="button" class="pill-btn primary" id="btnTestVoice">🔊 Test Voice</button>
+              <button type="button" class="pill-btn" id="btnRefreshVoices">🔄 Refresh Voices</button>
+            </div>
           </div>
           <div class="form-group">
             <label for="rateSlider">Speech Speed: <span id="rateValue">0.95x</span></label>
@@ -1156,6 +1165,7 @@
           gridCols: 7,
           speakOnTap: true,
           voiceURI: '',
+          voiceName: '',
           rate: 0.95,
           pin: '1234'
         },
@@ -1214,6 +1224,7 @@
           { id: 'f_places', label: 'Places', emoji: '🏡', fk: 'noun', parentId: null, isFolder: true },
           { id: 'f_social', label: 'Social', emoji: '💬', fk: 'social', parentId: null, isFolder: true },
           { id: 'f_questions', label: 'Questions', emoji: '❔', fk: 'question', parentId: null, isFolder: true },
+          { id: 'f_time', label: 'Time', emoji: '⏰', fk: 'descriptor', parentId: null, isFolder: true },
 
           // ---- Folder: People ----
           { id: 'p_mommy', label: 'Mommy', emoji: '👩', fk: 'noun', parentId: 'f_people', isFolder: false },
@@ -1283,141 +1294,123 @@
           { id: 'q_canihave', label: 'Can I have that?', emoji: '🤲', fk: 'question', parentId: 'f_questions', isFolder: false },
           { id: 'q_needhelp', label: 'I need help', emoji: '🤝', fk: 'question', parentId: 'f_questions', isFolder: false },
           { id: 'q_canweplay', label: 'Can we play?', emoji: '🧸', fk: 'question', parentId: 'f_questions', isFolder: false },
-          { id: 'q_alldone', label: 'Are we all done?', emoji: '🏁', fk: 'question', parentId: 'f_questions', isFolder: false }
+          { id: 'q_alldone', label: 'Are we all done?', emoji: '🏁', fk: 'question', parentId: 'f_questions', isFolder: false },
+
+          // ---- Folder: Time ----
+          { id: 't_now', label: 'now', emoji: '👇', fk: 'descriptor', parentId: 'f_time', isFolder: false },
+          { id: 't_later', label: 'later', emoji: '⏳', fk: 'descriptor', parentId: 'f_time', isFolder: false },
+          { id: 't_today', label: 'today', emoji: '📅', fk: 'descriptor', parentId: 'f_time', isFolder: false },
+          { id: 't_tomorrow', label: 'tomorrow', emoji: '🌅', fk: 'descriptor', parentId: 'f_time', isFolder: false },
+          { id: 't_morning', label: 'morning', emoji: '☀️', fk: 'descriptor', parentId: 'f_time', isFolder: false },
+          { id: 't_night', label: 'night', emoji: '🌙', fk: 'descriptor', parentId: 'f_time', isFolder: false }
         ]
       };
     }
 
     /* ==========================================================================
-       2. INDEXEDDB ON-DEVICE STORAGE (100% Private Local Persistence)
+       4. SPEECH SYNTHESIS (iPadOS Safari Friendly + Female Voice Preference)
        ========================================================================== */
-    const DB_NAME = 'AACWordBoardDB';
-    const DB_VERSION = 1;
-    let db = null;
+    const PREFERRED_FEMALE_VOICES = [
+      'samantha', 'ava', 'nicky', 'karen', 'tessa', 'moira', 'zira', 'google us english'
+    ];
 
-    function openDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, DB_VERSION);
-        req.onupgradeneeded = (e) => {
-          const database = e.target.result;
-          if (!database.objectStoreNames.contains('state')) {
-            database.createObjectStore('state');
-          }
-          if (!database.objectStoreNames.contains('photos')) {
-            database.createObjectStore('photos');
-          }
-        };
-        req.onsuccess = (e) => {
-          db = e.target.result;
-          resolve(db);
-        };
-        req.onerror = (e) => reject(e.target.error);
-      });
+    function findPreferredFemaleVoice(voices) {
+      const english = voices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+      for (const keyword of PREFERRED_FEMALE_VOICES) {
+        const match = english.find(v => v.name.toLowerCase().includes(keyword));
+        if (match) return match;
+      }
+      return english[0] || voices[0] || null;
     }
 
-    function dbGet(storeName, key) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(storeName, 'readonly');
-        const req = tx.objectStore(storeName).get(key);
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
+    function getSelectedVoice() {
+      if (!availableVoices.length) return null;
+      if (appState.settings.voiceURI) {
+        const byURI = availableVoices.find(v => v.voiceURI === appState.settings.voiceURI);
+        if (byURI) return byURI;
+      }
+      if (appState.settings.voiceName) {
+        const byName = availableVoices.find(v => v.name === appState.settings.voiceName);
+        if (byName) return byName;
+      }
+      return findPreferredFemaleVoice(availableVoices);
     }
 
-    function dbPut(storeName, key, val) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(storeName, 'readwrite');
-        const req = tx.objectStore(storeName).put(val, key);
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    function dbDelete(storeName, key) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(storeName, 'readwrite');
-        const req = tx.objectStore(storeName).delete(key);
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    function dbGetAllPhotos() {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction('photos', 'readonly');
-        const store = tx.objectStore('photos');
-        const photos = {};
-        const req = store.openCursor();
-        req.onsuccess = (e) => {
-          const cursor = e.target.result;
-          if (cursor) {
-            photos[cursor.key] = cursor.value;
-            cursor.continue();
-          } else {
-            resolve(photos);
-          }
-        };
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    function dbClearStore(storeName) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(storeName, 'readwrite');
-        const req = tx.objectStore(storeName).clear();
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    /* ==========================================================================
-       3. APP STATE & RUNTIME VARIABLES
-       ========================================================================== */
-    let appState = getDefaultState();
-    let customPhotos = {}; // { tileId: dataURL }
-    let sentence = [];     // Array of { id, label, emoji, fk }
-    let currentView = 'home'; // 'home' | 'folder' | 'history' | 'search'
-    let activeFolderId = null;
-    let isTypeMode = false;
-    let isEditMode = false;
-    let pendingPhotoDataUrl = null; // Used inside Tile Editor modal
-    let pendingPhotoRemoved = false;
-    let availableVoices = [];
-
-    /* ==========================================================================
-       4. SPEECH SYNTHESIS (iPadOS Safari Friendly)
-       ========================================================================== */
     function loadVoices() {
       if (!('speechSynthesis' in window)) return;
-      availableVoices = window.speechSynthesis.getVoices().filter(v => v.lang.startsWith('en'));
-      if (availableVoices.length === 0) {
-        availableVoices = window.speechSynthesis.getVoices();
+      const all = window.speechSynthesis.getVoices() || [];
+      if (!all.length) {
+        populateVoiceSelect();
+        return;
       }
+
+      // Sort English voices first, then alphabetically by name
+      availableVoices = [...all].sort((a, b) => {
+        const aEn = (a.lang || '').toLowerCase().startsWith('en') ? 0 : 1;
+        const bEn = (b.lang || '').toLowerCase().startsWith('en') ? 0 : 1;
+        if (aEn !== bEn) return aEn - bEn;
+        return a.name.localeCompare(b.name);
+      });
+
+      // Auto-select a preferred female English voice on first load if none saved
+      if (!appState.settings.voiceURI && !appState.settings.voiceName) {
+        const preferred = findPreferredFemaleVoice(availableVoices);
+        if (preferred) {
+          appState.settings.voiceURI = preferred.voiceURI;
+          appState.settings.voiceName = preferred.name;
+        }
+      }
+
       populateVoiceSelect();
     }
 
     function populateVoiceSelect() {
       const sel = document.getElementById('voiceSelect');
-      sel.innerHTML = '<option value="">Default Device Voice</option>';
-      availableVoices.forEach(v => {
+      sel.innerHTML = '';
+
+      if (!availableVoices.length) {
         const opt = document.createElement('option');
-        opt.value = v.voiceURI;
-        opt.textContent = `${v.name} (${v.lang})`;
-        if (v.voiceURI === appState.settings.voiceURI) opt.selected = true;
+        opt.value = '';
+        opt.textContent = 'Default Device Voice (tap Refresh Voices)';
         sel.appendChild(opt);
-      });
+        return;
+      }
+
+      const activeVoice = getSelectedVoice();
+      const englishVoices = availableVoices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+      const otherVoices = availableVoices.filter(v => !(v.lang || '').toLowerCase().startsWith('en'));
+
+      const appendGroup = (label, list) => {
+        if (!list.length) return;
+        const group = document.createElement('optgroup');
+        group.label = label;
+        list.forEach(v => {
+          const opt = document.createElement('option');
+          opt.value = v.voiceURI;
+          opt.dataset.name = v.name;
+          opt.textContent = `${v.name} (${v.lang})`;
+          if (activeVoice && v.voiceURI === activeVoice.voiceURI) {
+            opt.selected = true;
+          }
+          group.appendChild(opt);
+        });
+        sel.appendChild(group);
+      };
+
+      appendGroup('English Voices', englishVoices);
+      appendGroup('Other Languages', otherVoices);
     }
 
     function speakText(text, highlightSpeakBtn = false) {
       if (!text || !text.trim() || !('speechSynthesis' in window)) return;
       try {
+        // Always cancel any queued speech so iOS Safari never gets stuck
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text.trim());
         utter.rate = appState.settings.rate || 0.95;
-        if (appState.settings.voiceURI) {
-          const match = availableVoices.find(v => v.voiceURI === appState.settings.voiceURI);
-          if (match) utter.voice = match;
-        }
+        const chosen = getSelectedVoice();
+        if (chosen) utter.voice = chosen;
+
         const btnSpeak = document.getElementById('btnSpeak');
         if (highlightSpeakBtn) {
           btnSpeak.classList.add('speaking');
@@ -1832,9 +1825,20 @@
     });
 
     document.getElementById('voiceSelect').addEventListener('change', (e) => {
+      const selectedOpt = e.target.options[e.target.selectedIndex];
       appState.settings.voiceURI = e.target.value;
+      appState.settings.voiceName = selectedOpt ? (selectedOpt.dataset.name || '') : '';
       saveState();
-      speakText('Hello! This is my voice.');
+      speakText('Hello! I want to play.');
+    });
+
+    document.getElementById('btnTestVoice').addEventListener('click', () => {
+      speakText('Hello! I want to play.');
+    });
+
+    document.getElementById('btnRefreshVoices').addEventListener('click', () => {
+      loadVoices();
+      showToast('Device voices refreshed');
     });
 
     document.getElementById('rateSlider').addEventListener('input', (e) => {
